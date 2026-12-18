@@ -761,7 +761,7 @@
           </div>
           <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
             <span class="text-xs text-muted">Missing built-in lesson cards or scenes?</span>
-            <button id="btn-restore-defaults" class="text-xs font-medium text-lacquer hover:underline">Restore Lesson 1–6 Defaults</button>
+            <button id="btn-restore-defaults" class="text-xs font-medium text-lacquer hover:underline">Restore Lesson 1–7 Defaults</button>
           </div>
         </div>
 
@@ -848,7 +848,7 @@
     const RULES_KEY = 'vietcards_rules_v1';
     const PREFS_KEY = 'vietcards_prefs_v1';
     const SEED_VERSION_KEY = 'vietcards_seed_version';
-    const CURRENT_SEED_VERSION = 9;
+    const CURRENT_SEED_VERSION = 10;
 
     // Class 1 (51 items) + Class 2 (29 items) = 80 built-in cards
     const DEFAULT_CARDS = [
@@ -1082,6 +1082,69 @@
       { id: 'c6-q-dbleco', lesson: 'Class 6', type: 'sentence', group: 'Yes/No · Double Có', vn: 'Em có muốn có xe máy Honda không?', pronunciation: 'ehm gaw mwohn gaw seh my Honda khohm?', pronunciationSouth: 'ehm gaw mwohng gaw seh my Honda khohm?', meaning: 'Do you want to have a Honda motorbike?', example: '', notes: 'First "có" = Yes/No question marker; second "có" = "to have".', mastery: 'new' },
       { id: 'c6-q-coxe', lesson: 'Class 6', type: 'sentence', group: 'Yes/No · Double Có', vn: 'Em có xe máy Honda không?', pronunciation: 'ehm gaw seh my Honda khohm?', meaning: 'Do you have a Honda motorbike?', example: '', notes: 'Single "có" here simply means "to have".', mastery: 'new' },
       { id: 'c6-q-cotien', lesson: 'Class 6', type: 'sentence', group: 'Yes/No · Double Có', vn: 'Bạn có muốn có nhiều tiền không?', pronunciation: 'bahn gaw mwohn gaw nyehw tyehn khohm?', pronunciationSouth: 'bahng gaw mwohng gaw nyehw tyehng khohm?', meaning: 'Do you want to have a lot of money?', example: 'Có! / Mình không chắc.', notes: 'Classic double "có" practice sentence.', mastery: 'new' },
+      // === CLASS 7: What Questions (Gì?), Connectors, Daily Life & Repeats ===
+      // Actions, People & Things
+      { id: 'c7-dilam', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Đi làm', pronunciation: 'dee lahm', meaning: 'go to work (= làm việc)', example: 'Anh có đi làm không?', notes: 'Synonymous with "làm việc" (to work).', mastery: 'new' },
+      { id: 'c7-lamviec', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Làm việc', pronunciation: 'lahm vyek', pronunciationSouth: 'lahm dzehk', meaning: 'to work (= đi làm)', example: 'Hôm nay anh làm việc.', notes: 'Repeat from Class 5 for reinforcement.', mastery: 'new' },
+      { id: 'c7-nghingoi', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Nghỉ ngơi', pronunciation: 'ngee nguh-uy', meaning: 'to rest / relax', example: 'Cuối tuần em nghỉ ngơi.', notes: 'Fuller, natural form of "nghỉ".', mastery: 'new' },
+      { id: 'c7-nghe', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Nghề', pronunciation: 'ngay (falling)', meaning: 'job / occupation', example: 'Anh làm nghề gì?', notes: 'Uses ngh- before e/ê/i.', mastery: 'new' },
+      { id: 'c7-ten', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Tên', pronunciation: 'tehn (mid, flat)', meaning: 'name (noun / verb)', example: 'Tên con chó là gì?', notes: 'Can be used as a noun ("name") or verb ("be named").', mastery: 'new' },
+      { id: 'c7-nghi', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Nghĩ', pronunciation: 'ngee (creaky rising)', pronunciationSouth: 'ngee (dipping-rising)', meaning: 'to think', example: 'Em nghĩ gì về phở Việt Nam?', notes: 'Tilde tone (ngã) — different from nghỉ (rest, hỏi tone)!', mastery: 'new' },
+      { id: 'c7-noichuyen', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Nói chuyện (với)', pronunciation: 'noy chwyehn (vuhy)', pronunciationSouth: 'noy chwyehng (dzuhy)', meaning: 'to talk (to / with)', example: 'Em thích nói chuyện với bạn gái.', notes: 'Pair with "với" for the person you talk to.', mastery: 'new' },
+      { id: 'c7-noivoi', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Nói với', pronunciation: 'noy vuhy', pronunciationSouth: 'noy dzuhy', meaning: 'to say to', example: 'Anh muốn nói gì với Obama?', notes: 'Here "với" translates as "to".', mastery: 'new' },
+      { id: 'c7-uong', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Uống', pronunciation: 'ooh-uhng (rising)', pronunciationSouth: 'ung / uohng (rising)', meaning: 'to drink', example: 'Chị muốn uống gì?', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-an', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Ăn', pronunciation: 'ahn (mid, flat)', pronunciationSouth: 'ahng (mid, flat)', meaning: 'to eat', example: 'Em ăn cơm.', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-ngu', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Ngủ', pronunciation: 'ngoo (dipping-rising)', meaning: 'to sleep', example: 'Anh ngủ nhiều vào cuối tuần.', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-muon', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Muốn', pronunciation: 'mwohn (rising)', pronunciationSouth: 'mwohng (rising)', meaning: 'to want', example: 'Anh muốn ăn cơm gà tối nay.', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-thich', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Thích', pronunciation: 'teek (breathy, rising)', meaning: 'to like', example: 'Em thích quà sinh nhật gì?', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-hoc', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Học', pronunciation: 'hawk (low, short)', meaning: 'to study / learn', example: 'Tôi học Tiếng Việt với TVO.', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-lam', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Làm', pronunciation: 'lahm (falling)', meaning: 'to do / make', example: 'Bạn có làm gì khác không?', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-co', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Có', pronunciation: 'gaw (rising)', meaning: 'to have / yes', example: 'Ở đây em có bia gì?', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-di', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Đi', pronunciation: 'dee (mid, flat)', meaning: 'to go', example: 'Chị thích đi cà phê vào cuối tuần.', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-amnhac', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Âm nhạc', pronunciation: 'uhm nyahk', meaning: 'music', example: 'Em thích âm nhạc.', notes: 'Crisp final -c in "nhạc".', mastery: 'new' },
+      { id: 'c7-trong-drum', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Trống', pronunciation: 'chohng (rising)', pronunciationSouth: 'trohng (rising)', meaning: 'drum', example: 'Anh thích trống.', notes: 'Distinct from "trong" (inside, flat tone, no circumflex).', mastery: 'new' },
+      { id: 'c7-daihoc', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Đại học', pronunciation: 'dai hawk (low, low)', meaning: 'university / college', example: 'Em đã học gì ở đại học?', notes: '"đại" = big/great, "học" = study.', mastery: 'new' },
+      { id: 'c7-sdt', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Số điện thoại', pronunciation: 'soh dyehn twai', pronunciationSouth: 'soh dyehng twai', meaning: 'phone number', example: 'Số điện thoại của em là...', notes: '"số" = number, "điện thoại" = phone.', mastery: 'new' },
+      { id: 'c7-tiengviet', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Tiếng Việt', pronunciation: 'tyehng vyet', pronunciationSouth: 'tyehng dzek', meaning: 'Vietnamese (language)', example: 'Tôi học Tiếng Việt với TVO.', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-qua', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Quà', pronunciation: 'gwah (falling)', pronunciationSouth: 'wah (falling)', meaning: 'gift / present', example: 'Quà sinh nhật', notes: 'Repeat: North "gw-", South "w-".', mastery: 'new' },
+      { id: 'c7-sinhhat', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Sinh nhật', pronunciation: 'seenh nyuht', pronunciationSouth: 'seenh nyuhk', meaning: 'birthday', example: 'Cho sinh nhật của em...', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-quasn', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Quà sinh nhật', pronunciation: 'gwah seenh nyuht', pronunciationSouth: 'wah seenh nyuhk', meaning: 'birthday gift / present', example: 'Em thích quà sinh nhật gì?', notes: 'Main noun (quà) comes first, modifier (sinh nhật) second.', mastery: 'new' },
+      { id: 'c7-bangai', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Bạn gái', pronunciation: 'bahn gai', pronunciationSouth: 'bahng gai', meaning: 'girlfriend', example: 'Mình thích bạn gái của mình.', notes: 'Main noun (bạn) first, modifier (gái) second. Repeat.', mastery: 'new' },
+      { id: 'c7-dep', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Đẹp', pronunciation: 'dehp (low, short)', meaning: 'pretty / beautiful', example: 'Bạn gái của anh đẹp.', notes: 'No "to be" verb before adjectives.', mastery: 'new' },
+      { id: 'c7-ratdep', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Rất đẹp', pronunciation: 'ruht dehp', pronunciationSouth: 'ruhck dehp', meaning: 'very pretty / very beautiful', example: 'Phở Việt Nam rất đẹp!', notes: '"rất" = very (placed before the adjective).', mastery: 'new' },
+      { id: 'c7-nhieu', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Nhiều', pronunciation: 'nyehw (falling)', meaning: 'many / a lot / much', example: 'Ngủ nhiều', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-ga', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Gà', pronunciation: 'gah (falling / down tone)', meaning: 'chicken', example: 'Cơm gà', notes: 'Board note: "ga (down tone)".', mastery: 'new' },
+      { id: 'c7-ca', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Cá', pronunciation: 'gah (rising)', meaning: 'fish', example: 'Con mèo thích ăn cá.', notes: 'Rising tone (sắc).', mastery: 'new' },
+      { id: 'c7-chim', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: '(Con) chim', pronunciation: '(gawn) cheem', meaning: 'bird', example: 'Con gì thích ăn cá? Con chim!', notes: 'Always keep "con" when asking about a specific animal.', mastery: 'new' },
+      { id: 'c7-meo', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Con mèo', pronunciation: 'gawn meh-oh', meaning: 'cat', example: 'Con mèo thích ăn cá.', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-cho', lesson: 'Class 7', type: 'phrase', group: 'Actions & Life', vn: 'Con chó', pronunciation: 'gawn chaw', meaning: 'dog', example: 'Tên con chó là gì?', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-con', lesson: 'Class 7', type: 'word', group: 'Actions & Life', vn: 'Con (classifier)', pronunciation: 'gawn (mid, flat)', meaning: 'classifier for animals', example: 'Con gì thích ăn cá?', notes: 'Handwritten note: always keep "con" if asking about an animal.', mastery: 'new' },
+      // Food, Drinks, Time & Places
+      { id: 'c7-com', lesson: 'Class 7', type: 'word', group: 'Food, Time & Places', vn: 'Cơm', pronunciation: 'guhm (mid, flat)', meaning: 'cooked rice / a meal', example: 'Em ăn cơm.', notes: 'Literally "cooked rice", also used for eating a meal.', mastery: 'new' },
+      { id: 'c7-comga', lesson: 'Class 7', type: 'phrase', group: 'Food, Time & Places', vn: 'Cơm gà', pronunciation: 'guhm gah', meaning: 'chicken rice', example: 'Anh muốn ăn cơm gà tối nay.', notes: 'Main noun (cơm) first, topping (gà) second.', mastery: 'new' },
+      { id: 'c7-bovien', lesson: 'Class 7', type: 'phrase', group: 'Food, Time & Places', vn: 'Bò viên', pronunciation: 'baw vyehn', pronunciationSouth: 'baw dzyehng', meaning: 'beef balls', example: 'Anh thích ăn bò viên.', notes: 'Handwritten note: "viên" = round-shaped things.', mastery: 'new' },
+      { id: 'c7-bia', lesson: 'Class 7', type: 'word', group: 'Food, Time & Places', vn: 'Bia', pronunciation: 'bee-ah', meaning: 'beer', example: 'Ở đây em có bia gì?', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-dicaphe', lesson: 'Class 7', type: 'phrase', group: 'Food, Time & Places', vn: 'Đi cà phê', pronunciation: 'dee gah feh', meaning: 'go for coffee', example: 'Chị thích đi cà phê vào cuối tuần.', notes: 'Everyday hangout phrase.', mastery: 'new' },
+      { id: 'c7-pho', lesson: 'Class 7', type: 'word', group: 'Food, Time & Places', vn: 'Phở', pronunciation: 'fuh (dipping-rising)', meaning: 'pho (noodle soup)', example: 'Phở Việt Nam', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-oday', lesson: 'Class 7', type: 'phrase', group: 'Food, Time & Places', vn: 'Ở đây', pronunciation: 'uh day', meaning: 'here / at this place', example: 'Ở đây em có bia gì?', notes: 'Combines ở (at) + đây (here).', mastery: 'new' },
+      { id: 'c7-homnay', lesson: 'Class 7', type: 'phrase', group: 'Food, Time & Places', vn: 'Hôm nay', pronunciation: 'hohm nigh', meaning: 'today', example: 'Hôm nay anh sẽ ăn gì?', notes: 'Repeat from Class 5.', mastery: 'new' },
+      { id: 'c7-toinay', lesson: 'Class 7', type: 'phrase', group: 'Food, Time & Places', vn: 'Tối nay', pronunciation: 'toy nigh', meaning: 'tonight', example: 'Tối nay anh muốn ăn gì?', notes: '"tối" = evening/night, "nay" = this.', mastery: 'new' },
+      { id: 'c7-cuoituan', lesson: 'Class 7', type: 'phrase', group: 'Food, Time & Places', vn: 'Cuối tuần', pronunciation: 'gwoy twuhn', pronunciationSouth: 'woy twuhng', meaning: 'weekend', example: 'Cuối tuần này', notes: '"cuối" = end, "tuần" = week.', mastery: 'new' },
+      { id: 'c7-vaocuoituan', lesson: 'Class 7', type: 'phrase', group: 'Food, Time & Places', vn: 'Vào cuối tuần', pronunciation: 'vow gwoy twuhn', pronunciationSouth: 'dzow woy twuhng', meaning: 'at / on the weekend', example: 'Vào cuối tuần, chị thích làm gì?', notes: 'Preposition "vào" marks the time period.', mastery: 'new' },
+      // Connectors, Modifiers & Reactions
+      { id: 'c7-la', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Là', pronunciation: 'lah (falling)', meaning: 'is (connects 2 nouns only)', example: 'Tên con chó là gì?', notes: 'Never use "là" before adjectives (like đẹp or khoẻ).', mastery: 'new' },
+      { id: 'c7-cua', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Của', pronunciation: 'gwah (dipping-rising)', pronunciationSouth: 'wah (dipping-rising)', meaning: 'of / belonging to', example: 'Số điện thoại của em là...', notes: 'Shows possession: X của Y = Y\'s X.', mastery: 'new' },
+      { id: 'c7-ve', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Về', pronunciation: 'veh (falling)', pronunciationSouth: 'dzeh (falling)', meaning: 'about', example: 'Bạn thích gì về Việt Nam?', notes: 'Also means "to return home" in other contexts.', mastery: 'new' },
+      { id: 'c7-cho-for', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Cho', pronunciation: 'chaw (mid, flat)', meaning: 'for', example: 'Cho sinh nhật của em, em thích quà gì?', notes: 'Flat tone — different from chó (dog, rising tone).', mastery: 'new' },
+      { id: 'c7-voi', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Với', pronunciation: 'vuhy (rising)', pronunciationSouth: 'dzuhy (rising)', meaning: 'with / to', example: 'Nói chuyện với / nói với Obama', notes: 'Handwritten note: can mean "with" or "to". Repeat.', mastery: 'new' },
+      { id: 'c7-nay', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Này', pronunciation: 'nigh (falling)', meaning: 'this', example: 'Cuối tuần này (this weekend)', notes: 'Always placed AFTER the noun.', mastery: 'new' },
+      { id: 'c7-khac', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Khác', pronunciation: 'khahk (rising, short)', meaning: 'different / other / else', example: 'Bạn có làm gì khác không?', notes: 'Breathy "kh" sound.', mastery: 'new' },
+      { id: 'c7-gi', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Gì', pronunciation: 'zee (falling)', pronunciationSouth: 'yee (falling)', meaning: 'what / anything / whatever', example: 'Bạn có làm gì khác không?', notes: 'In a Yes/No question, "gì" means "anything". Repeat.', mastery: 'new' },
+      { id: 'c7-thatkhong', lesson: 'Class 7', type: 'phrase', group: 'Connectors & Reactions', vn: 'Thật không?', pronunciation: 'thuht khohm?', pronunciationSouth: 'thyehk hohm? (thiệc hong)', meaning: 'Really?', example: 'Thật không? / Thiệc hông?', notes: 'North: thật không? | South casual: thiệt không? / thiệc hong (KHÔNG = hông).', mastery: 'new' },
+      { id: 'c7-se', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Sẽ', pronunciation: 'seh (creaky rising, cue: xẽ)', pronunciationSouth: 'seh (dipping-rising)', meaning: 'will (future tense)', example: 'Hôm nay anh sẽ ăn gì?', notes: 'Board pronunciation cue: "xẽ". Repeat.', mastery: 'new' },
+      { id: 'c7-da', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Đã', pronunciation: 'dah (creaky rising)', pronunciationSouth: 'dah (dipping-rising)', meaning: 'did / past tense marker', example: 'Hôm nay chị đã ăn gì?', notes: 'Repeat from Class 2.', mastery: 'new' },
+      { id: 'c7-dang', lesson: 'Class 7', type: 'word', group: 'Connectors & Reactions', vn: 'Đang', pronunciation: 'dahng (mid, flat)', meaning: 'be doing / present continuous', example: 'Em đang ăn gì?', notes: 'Repeat from Class 2.', mastery: 'new' },
+      { id: 'c7-pronouns-rep', lesson: 'Class 7', type: 'phrase', group: 'Connectors & Reactions', vn: 'tôi / mình / anh / chị / em / bạn', pronunciation: 'toy / meenh / ahnh / chee / ehm / bahn', meaning: 'personal pronouns (I / you)', example: 'Số điện thoại của mình là...', notes: 'Quick repeat of the core pronouns used throughout Class 7.', mastery: 'new' },
     ];
 
     // Built-in Dialogue Scenarios (Sequential Practice)
@@ -1461,6 +1524,176 @@
             note: 'Great drill for hearing both uses of "có" in one sentence.'
           }
         ]
+      }      ,
+      {
+        id: 'dlg-c7-weekend',
+        lesson: 'Class 7',
+        title: 'Weekend Coffee, Food & Pets (Gì? + Tenses)',
+        description: 'Weaves together the Class 7 food, tense, pet, and birthday-gift exercises with casual Southern & Northern reactions.',
+        steps: [
+          {
+            step: 1,
+            situation: 'Ask if they are going to work today',
+            partnerVn: 'Chào anh! Hôm nay anh đã ăn gì?',
+            partnerPronNorth: 'chow ahnh! hohm nigh ahnh dah ahn zee?',
+            partnerPronSouth: 'chow ahnh! hohm nigh ahnh dah ahng yee?',
+            partnerEn: 'Hi! What did you eat today?',
+            userVn: 'Em ăn cơm. Hôm nay anh có đi làm không?',
+            userPronNorth: 'ehm ahn guhm. hohm nigh ahnh gaw dee lahm khohm?',
+            userPronSouth: 'ehm ahng guhm. hohm nigh ahnh gaw dee lahm khohm?',
+            userEn: 'I ate rice. Are you going to work today?',
+            hint: 'Anh có đi làm ___?',
+            note: 'đi làm = làm việc (to go to work / work).'
+          },
+          {
+            step: 2,
+            situation: 'Ask what they are eating right now and what they will eat tonight',
+            partnerVn: 'Không, hôm nay anh nghỉ ngơi. Tối nay anh muốn ăn cơm gà hoặc bò viên.',
+            partnerPronNorth: 'khohm, hohm nigh ahnh ngee nguh-uy. toy nigh ahnh mwohn ahn guhm gah hwahk baw vyehn.',
+            partnerPronSouth: 'khohm, hohm nigh ahnh ngee nguh-uy. toy nigh ahnh mwohng ahng guhm gah hwahk baw dzyehng.',
+            partnerEn: 'No, today I am resting. Tonight I want to eat chicken rice or beef balls.',
+            userVn: 'Bây giờ em đang ăn gì? Hôm nay anh sẽ ăn gì?',
+            userPronNorth: 'bay yuh ehm dahng ahn zee? hohm nigh ahnh seh ahn zee?',
+            userPronSouth: 'bay yuh ehm dahng ahng yee? hohm nigh ahnh seh ahng yee?',
+            userEn: 'What are you eating now? What will you eat today?',
+            hint: 'đang (present) · sẽ (future)',
+            note: 'Remember "viên" in bò viên = round-shaped things.'
+          },
+          {
+            step: 3,
+            situation: 'Ask what beer they have here',
+            partnerVn: 'Thiệt hông? Vào cuối tuần, chị thích đi cà phê.',
+            partnerPronNorth: 'thuht khohm? vow gwoy twuhn, chee teek dee gah feh.',
+            partnerPronSouth: 'thyehk hohm? dzow woy twuhng, chee teek dee gah feh.',
+            partnerEn: 'Really? At the weekend, I like going for coffee.',
+            userVn: 'Ở đây em có bia gì?',
+            userPronNorth: 'uh day ehm gaw bee-ah zee?',
+            userPronSouth: 'uh day ehm gaw bee-ah yee?',
+            userEn: 'What beer do you have here?',
+            hint: 'Ở đây em có ___ gì?',
+            note: 'From the word-scramble exercise; ở đây = here / at this place.'
+          },
+          {
+            step: 4,
+            situation: 'Ask what they want to do this weekend & if they are doing anything else',
+            partnerVn: 'Vào cuối tuần, chị thích đi cà phê.',
+            partnerPronNorth: 'vow gwoy twuhn, chee teek dee gah feh.',
+            partnerPronSouth: 'dzow woy twuhng, chee teek dee gah feh.',
+            partnerEn: 'On the weekend, I like going for coffee.',
+            userVn: 'Cuối tuần này bạn muốn làm gì? Bạn có làm gì khác không?',
+            userPronNorth: 'gwoy twuhn nigh bahn mwohn lahm zee? bahn gaw lahm zee khahk khohm?',
+            userPronSouth: 'woy twuhng nigh bahng mwohng lahm yee? bahng gaw lahm yee khahk khohm?',
+            userEn: 'What do you want to do this weekend? Are you doing anything else?',
+            hint: 'này comes after cuối tuần · gì in Yes/No = anything',
+            note: 'Combines Translation #5 and the "gì khác" pattern.'
+          },
+          {
+            step: 5,
+            situation: 'Ask which animal likes eating fish',
+            partnerVn: 'Con mèo của em thích ăn cá, còn con chim thì không.',
+            partnerPronNorth: 'gawn meh-oh gwah ehm teek ahn gah, gawn gawn cheem tee khohm.',
+            partnerPronSouth: 'gawn meh-oh wah ehm teek ahng gah, gawn gawn cheem tee khohm.',
+            partnerEn: 'My cat likes eating fish, but the bird does not.',
+            userVn: 'Con gì thích ăn cá?',
+            userPronNorth: 'gawn zee teek ahn gah?',
+            userPronSouth: 'gawn yee teek ahng gah?',
+            userEn: 'What animal likes eating fish?',
+            hint: 'Always keep "con" when asking about an animal!',
+            note: 'Specific noun answer → classifier + gì?'
+          },
+          {
+            step: 6,
+            situation: 'Ask what birthday gift they like (for their birthday)',
+            partnerVn: 'Bạn gái của anh rất đẹp!',
+            partnerPronNorth: 'bahn gai gwah ahnh ruht dehp!',
+            partnerPronSouth: 'bahng gai wah ahnh ruhck dehp!',
+            partnerEn: 'My girlfriend is very pretty!',
+            userVn: 'Cho sinh nhật của em, em thích quà sinh nhật gì?',
+            userPronNorth: 'chaw seenh nyuht gwah ehm, ehm teek gwah seenh nyuht zee?',
+            userPronSouth: 'chaw seenh nyuhk wah ehm, ehm teek wah seenh nyuhk yee?',
+            userEn: 'For your birthday, what birthday gift do you like?',
+            hint: 'Main noun (quà) comes first, modifier (sinh nhật) second.',
+            note: 'Thật không? (North) vs. Thiệc hông? (South casual).'
+          }
+        ]
+      },
+      {
+        id: 'dlg-c7-getting-to-know',
+        lesson: 'Class 7',
+        title: 'Getting to Know You (Jobs, Music & University)',
+        description: 'Practices the Class 7 word-scramble, Answer→Question, and translation prompts in one flowing conversation.',
+        steps: [
+          {
+            step: 1,
+            situation: 'Ask what they want to drink and what their dog\'s name is',
+            partnerVn: 'Chào bạn! Mình thích nói chuyện với bạn.',
+            partnerPronNorth: 'chow bahn! meenh teek noy chwyehn vuhy bahn.',
+            partnerPronSouth: 'chow bahng! meenh teek noy chwyehng dzuhy bahng.',
+            partnerEn: 'Hi! I like talking with you.',
+            userVn: 'Chị muốn uống gì? Tên con chó là gì?',
+            userPronNorth: 'chee mwohn ooh-uhng zee? tehn gawn chaw lah zee?',
+            userPronSouth: 'chee mwohng ung yee? tehn gawn chaw lah yee?',
+            userEn: 'What do you want to drink? What is the dog\'s name?',
+            hint: '"là" connects 2 nouns: Tên con chó ___ gì?',
+            note: 'From Word Scramble #1 and #2.'
+          },
+          {
+            step: 2,
+            situation: 'Ask what their job is and share your phone number',
+            partnerVn: 'Số điện thoại của em là 0912345678.',
+            partnerPronNorth: 'soh dyehn twai gwah ehm lah 0912345678.',
+            partnerPronSouth: 'soh dyehng twai wah ehm lah 0912345678.',
+            partnerEn: 'My phone number is 0912345678.',
+            userVn: 'Anh làm nghề gì? Số điện thoại của mình là 0469858819.',
+            userPronNorth: 'ahnh lahm ngay zee? soh dyehn twai gwah meenh lah 0469858819.',
+            userPronSouth: 'ahnh lahm ngay yee? soh dyehng twai wah meenh lah 0469858819.',
+            userEn: 'What is your job? My phone number is 0469858819.',
+            hint: 'Anh làm ___ gì? · Số điện thoại của mình là...',
+            note: 'From Word Scramble #5 and Answer→Question #1.'
+          },
+          {
+            step: 3,
+            situation: 'Ask what they study with TVO and what they studied in university',
+            partnerVn: 'Tôi học Tiếng Việt với TVO.',
+            partnerPronNorth: 'toy hawk tyehng vyet vuhy TVO.',
+            partnerPronSouth: 'toy hawk tyehng dzek dzuhy TVO.',
+            partnerEn: 'I study Vietnamese with TVO.',
+            userVn: 'Bạn học gì với TVO? Bạn đã học gì ở đại học?',
+            userPronNorth: 'bahn hawk zee vuhy TVO? bahn dah hawk zee uh dai hawk?',
+            userPronSouth: 'bahng hawk yee dzuhy TVO? bahng dah hawk yee uh dai hawk?',
+            userEn: 'What do you study with TVO? What did you study in university?',
+            hint: 'đã = past tense · ở đại học = in university',
+            note: 'From Answer→Question #5 and Translation #6.'
+          },
+          {
+            step: 4,
+            situation: 'Ask what they like about Vietnam and what they think about phở Việt Nam',
+            partnerVn: 'Mình thích bạn gái của mình, âm nhạc và trống.',
+            partnerPronNorth: 'meenh teek bahn gai gwah meenh, uhm nyahk vah chohng.',
+            partnerPronSouth: 'meenh teek bahng gai wah meenh, uhm nyahk dzah trohng.',
+            partnerEn: 'I like my girlfriend, music, and drums.',
+            userVn: 'Bạn thích gì về Việt Nam? Bạn nghĩ gì về phở Việt Nam?',
+            userPronNorth: 'bahn teek zee veh vyet nahm? bahn ngee zee veh fuh vyet nahm?',
+            userPronSouth: 'bahng teek yee dzeh dzek nahm? bahng ngee yee dzeh fuh dzek nahm?',
+            userEn: 'What do you like about Vietnam? What do you think about Vietnamese pho?',
+            hint: 'về = about · nghĩ = think (tilde tone ~)',
+            note: 'From Translation #1 and #3.'
+          },
+          {
+            step: 5,
+            situation: 'Ask what cocktail they like & what they want to say to Obama',
+            partnerVn: 'Phở Việt Nam rất đẹp! Mình cũng thích ngủ nhiều.',
+            partnerPronNorth: 'fuh vyet nahm ruht dehp! meenh goohng teek ngoo nyehw.',
+            partnerPronSouth: 'fuh dzek nahm ruhck dehp! meenh goohng teek ngoo nyehw.',
+            partnerEn: 'Vietnamese pho is very pretty! I also like sleeping a lot.',
+            userVn: 'Bạn thích cocktail gì? Bạn muốn nói gì với Obama?',
+            userPronNorth: 'bahn teek cocktail zee? bahn mwohn noy zee vuhy Obama?',
+            userPronSouth: 'bahng teek cocktail yee? bahng mwohng noy yee dzuhy Obama?',
+            userEn: 'What cocktail do you like? What do you want to say to Obama?',
+            hint: 'nói với = say to · cocktail gì?',
+            note: 'From Translation #2 and #4 — "với" means both "with" and "to".'
+          }
+        ]
       }
     ];
 
@@ -1477,6 +1710,48 @@
     ];
 
     const DEFAULT_RULES = [
+      {
+        id: 'rule-c7-answer-q',
+        lesson: 'Class 7',
+        badge: 'C7',
+        title: 'Answer → Question Formula (Gì?)',
+        summary: 'Match your question word directly to the type of answer you want back.',
+        points: [
+          'General noun → gì? (Anh muốn ăn cơm gà. → Tối nay anh muốn ăn gì?)',
+          'Specific noun → classifier + gì? (Con mèo thích ăn cá. → Con gì thích ăn cá?)',
+          'Verb / activity → làm gì? (Chị thích đi cà phê. → Chị thích làm gì?)',
+          'Always keep "con" when asking about an animal.'
+        ],
+        example: 'Con mèo → Con gì? · đi cà phê → làm gì? · cơm gà → ăn gì?'
+      },
+      {
+        id: 'rule-c7-word-order-la',
+        lesson: 'Class 7',
+        badge: 'C7',
+        title: 'Main Noun First & "Là" (2 Nouns Only)',
+        summary: 'Vietnamese puts the core noun first and describing words after it; "là" links two nouns only.',
+        points: [
+          'quà sinh nhật (lit. gift-birthday = birthday gift) — quà is the main noun.',
+          'bạn gái (lit. friend-girl = girlfriend) — bạn is the main noun.',
+          'cơm gà (lit. rice-chicken) · bò viên (viên = round-shaped things).',
+          '"là" connects 2 nouns (Tên con chó là gì?), never adjectives (Bạn gái đẹp).'
+        ],
+        example: 'Tên con chó là gì? · Bạn gái của anh rất đẹp.'
+      },
+      {
+        id: 'rule-c7-gi-casual',
+        lesson: 'Class 7',
+        badge: 'C7',
+        title: '"Gì" as Anything, "Với" = With/To & Thiệt Hông',
+        summary: 'Everyday nuances from your Class 7 board and handwritten notes.',
+        points: [
+          'In a Yes/No question, "gì" means anything/whatever: Bạn có làm gì khác không?',
+          '"với" means both "with" (nói chuyện với) and "to" (nói với Obama).',
+          '"nghĩ" (think, tilde ~) vs. "nghỉ" (rest, hỏi hook ?).',
+          'Really? → North: Thật không? | South casual: Thiệt không? / Thiệc hông (KHÔNG = hông).'
+        ],
+        example: 'Thật không? (North) vs. Thiệc hông? (South casual)'
+      },
       {
         id: 'rule-c6-what-gì',
         lesson: 'Class 6',
@@ -3308,7 +3583,7 @@
     });
 
     document.getElementById('btn-restore-defaults').addEventListener('click', () => {
-      openConfirm('Restore Lesson 1–6 defaults?', 'This merges any missing Class 1–6 flashcards, rules, and dialogues back into your repository.', () => {
+      openConfirm('Restore Lesson 1–7 defaults?', 'This merges any missing Class 1–7 flashcards, rules, and dialogues back into your repository.', () => {
         const existingIds = new Set(cards.map(c => c.id));
         const restored = DEFAULT_CARDS.filter(c => !existingIds.has(c.id)).map(c => ({ ...c }));
         cards = [...cards, ...restored];
