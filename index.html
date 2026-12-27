@@ -200,6 +200,10 @@
               <i data-lucide="keyboard" class="w-3.5 h-3.5 text-jade"></i>
               <span id="today-accent-label">Tone Bar: On</span>
             </button>
+            <div class="inline-flex rounded-xl border border-stone-200 bg-paper p-0.5 text-xs font-semibold" role="group" aria-label="Today dialect">
+              <button type="button" data-dialect="north" class="dialect-btn px-2.5 py-1 rounded-lg transition-colors">North</button>
+              <button type="button" data-dialect="south" class="dialect-btn px-2.5 py-1 rounded-lg transition-colors">South</button>
+            </div>
           </div>
           <div class="flex items-center gap-2">
             <span id="today-best-streak" class="text-xs text-muted">Best: 0d</span>
@@ -414,6 +418,12 @@
                 <span>🐢</span>
                 <span id="slow-audio-label">0.9×</span>
               </button>
+              <label class="inline-flex items-center gap-1 text-xs text-muted" title="Select audio voice for the current dialect">
+                <span class="sr-only">Audio Voice</span>
+                <select id="study-voice-select" class="max-w-[165px] px-2 py-1 rounded-lg border border-stone-200 bg-paper text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-lacquer/30">
+                  <option value="">🎙️ Voice: Auto</option>
+                </select>
+              </label>
             </div>
             <div class="flex items-center gap-2.5 flex-1 sm:flex-none justify-end min-w-[180px]">
               <span id="study-progress-text" class="font-medium text-ink whitespace-nowrap">0 / 0 mastered</span>
@@ -422,6 +432,7 @@
               </div>
             </div>
           </div>
+          <div id="study-voice-notice" class="hidden rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-950 leading-relaxed"></div>
         </div>
       </div>
 
@@ -2637,6 +2648,7 @@
           ? 'dialect-btn px-2.5 py-1.5 rounded-lg transition-colors bg-lacquer text-white shadow-xs'
           : 'dialect-btn px-2.5 py-1.5 rounded-lg transition-colors text-muted hover:text-ink';
       });
+      if (typeof populateVoiceSelector === 'function') populateVoiceSelector();
     }
 
     // Non-destructive load + automatic migration for new built-in lessons
@@ -2790,26 +2802,98 @@
       document.getElementById('confirm-modal').classList.add('hidden');
     }
 
+    let cachedViVoices = [];
+    function refreshVietnameseVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      const list = window.speechSynthesis.getVoices() || [];
+      cachedViVoices = list.filter(v => (v.lang || '').toLowerCase().startsWith('vi'));
+      return cachedViVoices;
+    }
+
+    function pickVietnameseVoice(dialect) {
+      const viVoices = refreshVietnameseVoices();
+      if (!viVoices.length) return { voice: null, count: 0, matchedDialect: false, voices: [] };
+      const isSouth = dialect === 'south';
+      const savedName = isSouth ? (prefs.voiceSouth || '') : (prefs.voiceNorth || '');
+      if (savedName) {
+        const manual = viVoices.find(v => v.name === savedName);
+        if (manual) return { voice: manual, count: viVoices.length, matchedDialect: true, voices: viVoices };
+      }
+      const southRe = /linh|hoaimy|hoai my|south|saigon|sài gòn|miền nam/i;
+      const northRe = /\ban\b|namminh|nam minh|google.*tiếng việt|google.*viet|north|hanoi|hà nội|miền bắc/i;
+      const primaryRe = isSouth ? southRe : northRe;
+      const oppositeRe = isSouth ? northRe : southRe;
+
+      const matches = viVoices.filter(v => primaryRe.test(v.name));
+      if (matches.length) {
+        const preferred = matches.find(v => /premium|enhanced|natural/i.test(v.name)) || matches[0];
+        return { voice: preferred, count: viVoices.length, matchedDialect: true, voices: viVoices };
+      }
+      const nonOpposite = viVoices.find(v => !oppositeRe.test(v.name));
+      return { voice: nonOpposite || viVoices[0], count: viVoices.length, matchedDialect: false, voices: viVoices };
+    }
+
+    function populateVoiceSelector() {
+      const sel = document.getElementById('study-voice-select');
+      const notice = document.getElementById('study-voice-notice');
+      if (!sel) return;
+      const isSouth = prefs.dialect === 'south';
+      const picked = pickVietnameseVoice(prefs.dialect);
+      const savedName = isSouth ? (prefs.voiceSouth || '') : (prefs.voiceNorth || '');
+      const autoLabel = picked.voice ? `🎙️ Auto (${picked.voice.name})` : '🎙️ Voice: System default';
+      const opts = [`<option value="">${escapeHtml(autoLabel)}</option>`];
+      picked.voices.forEach(v => {
+        opts.push(`<option value="${escapeHtml(v.name)}">🎙️ ${escapeHtml(v.name)}</option>`);
+      });
+      sel.innerHTML = opts.join('');
+      sel.value = picked.voices.some(v => v.name === savedName) ? savedName : '';
+
+      if (notice) {
+        if (isSouth && !picked.matchedDialect) {
+          const foundNames = picked.voices.length ? picked.voices.map(v => v.name).join(', ') : 'none detected';
+          notice.innerHTML = `<strong>Southern audio note:</strong> Written hints are in <strong>Southern</strong>, but this browser only exposes <code>${escapeHtml(foundNames)}</code> for Vietnamese speech. For spoken Southern audio on Mac/iPhone, download <strong>Linh</strong> in <em>System Settings → Accessibility → Spoken Content → Voices → Vietnamese</em> (or open in Safari).`;
+          notice.classList.remove('hidden');
+        } else {
+          notice.classList.add('hidden');
+        }
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      refreshVietnameseVoices();
+      const onVoicesReady = () => { refreshVietnameseVoices(); populateVoiceSelector(); };
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', onVoicesReady);
+      } else {
+        window.speechSynthesis.onvoiceschanged = onVoicesReady;
+      }
+    }
+
     function speakVietnamese(text, onEnd, forceSlow = false) {
       if (!('speechSynthesis' in window)) {
         showToast('Audio playback is not supported in this browser.');
         if (onEnd) onEnd();
         return;
       }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'vi-VN';
-      utter.rate = (forceSlow || prefs.slowAudio) ? 0.65 : 0.9;
-      const voices = window.speechSynthesis.getVoices();
-      const viVoices = voices.filter(v => v.lang.toLowerCase().startsWith('vi'));
-      let chosen = viVoices[0];
-      if (viVoices.length > 1) {
-        const prefKey = prefs.dialect === 'south' ? /linh|south|nam|saigon/i : /an|north|bac|hanoi/i;
-        chosen = viVoices.find(v => prefKey.test(v.name)) || viVoices[0];
+      const runSpeak = () => {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = (forceSlow || prefs.slowAudio) ? 0.65 : 0.9;
+        const picked = pickVietnameseVoice(prefs.dialect);
+        if (picked.voice) {
+          utter.voice = picked.voice;
+          utter.lang = picked.voice.lang || 'vi-VN';
+        } else {
+          utter.lang = 'vi-VN';
+        }
+        if (onEnd) utter.onend = onEnd;
+        window.speechSynthesis.speak(utter);
+      };
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+        setTimeout(runSpeak, 40);
+      } else {
+        runSpeak();
       }
-      if (chosen) utter.voice = chosen;
-      if (onEnd) utter.onend = onEnd;
-      window.speechSynthesis.speak(utter);
     }
 
     function switchTab(tab) {
@@ -3759,17 +3843,25 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Global Dialect Toggle (synced across Study & Dialogues)
-    document.querySelectorAll('.dialect-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        prefs.dialect = btn.dataset.dialect === 'south' ? 'south' : 'north';
-        savePrefs();
-        updateDialectButtons();
-        if (activeTab === 'study') renderStudyCard();
-        if (activeTab === 'dialogues') renderDialogueView();
-        if (activeTab === 'library') renderLibrary();
-        showToast(`Pronunciation hints: ${prefs.dialect === 'south' ? 'Southern (Saigon)' : 'Northern (Hanoi)'}`);
-      });
+    // Global Dialect Toggle (delegated — synced across Today, Study, Dialogues, Lab & Library)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.dialect-btn');
+      if (!btn) return;
+      prefs.dialect = btn.dataset.dialect === 'south' ? 'south' : 'north';
+      savePrefs();
+      updateDialectButtons();
+      if (activeTab === 'today') renderTodayView();
+      if (activeTab === 'study') renderStudyCard();
+      if (activeTab === 'dialogues') renderDialogueView();
+      if (activeTab === 'lab') renderLabView();
+      if (activeTab === 'library') renderLibrary();
+      const label = prefs.dialect === 'south' ? 'Southern (Saigon)' : 'Northern (Hanoi)';
+      const picked = pickVietnameseVoice(prefs.dialect);
+      if (picked.count === 1 && !picked.matchedDialect && picked.voice) {
+        showToast(`${label} hints on · Browser has 1 audio voice (${picked.voice.name})`);
+      } else {
+        showToast(`Pronunciation: ${label}`);
+      }
     });
 
     // Study controls
@@ -5664,6 +5756,7 @@
     const _origRenderTodayView = renderTodayView;
     renderTodayView = function() {
       _origRenderTodayView();
+      updateDialectButtons();
       renderTodayAnalytics();
       // Add optional 🎙️ Speak button if SpeechRecognition is available
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -6078,6 +6171,13 @@
       e.stopPropagation();
       const card = cards.find(c => c.id === studyQueue[currentIndex]);
       if (card && card.example) speakVietnamese(card.example);
+    });
+    document.getElementById('study-voice-select')?.addEventListener('change', (e) => {
+      if (prefs.dialect === 'south') prefs.voiceSouth = e.target.value;
+      else prefs.voiceNorth = e.target.value;
+      savePrefs();
+      populateVoiceSelector();
+      showToast(e.target.value ? `Audio voice set to ${e.target.value}` : 'Audio voice set to Auto');
     });
     document.getElementById('btn-slow-audio')?.addEventListener('click', () => {
       prefs.slowAudio = !prefs.slowAudio;
@@ -6504,12 +6604,7 @@
     });
     document.getElementById('phon-search')?.addEventListener('input', renderLabPhonetics);
 
-    // Re-render Phonetics whenever the global North/South dialect toggle is clicked
-    const _origUpdateDialectBtns = updateDialectButtons;
-    updateDialectButtons = function() {
-      _origUpdateDialectBtns();
-      if (activeTab === 'lab' && labMode === 'phonetics') renderLabPhonetics();
-    };
+    // Lab Phonetics dialect updates are handled by the global delegated .dialect-btn listener
 
     function renderLabView() {
       updateDialectButtons();
