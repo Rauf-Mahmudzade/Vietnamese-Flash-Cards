@@ -418,12 +418,6 @@
                 <span>🐢</span>
                 <span id="slow-audio-label">0.9×</span>
               </button>
-              <label class="inline-flex items-center gap-1 text-xs text-muted" title="Select audio voice for the current dialect">
-                <span class="sr-only">Audio Voice</span>
-                <select id="study-voice-select" class="max-w-[165px] px-2 py-1 rounded-lg border border-stone-200 bg-paper text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-lacquer/30">
-                  <option value="">🎙️ Voice: Auto</option>
-                </select>
-              </label>
             </div>
             <div class="flex items-center gap-2.5 flex-1 sm:flex-none justify-end min-w-[180px]">
               <span id="study-progress-text" class="font-medium text-ink whitespace-nowrap">0 / 0 mastered</span>
@@ -432,7 +426,6 @@
               </div>
             </div>
           </div>
-          <div id="study-voice-notice" class="hidden rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-950 leading-relaxed"></div>
         </div>
       </div>
 
@@ -1264,7 +1257,7 @@
     const PREFS_KEY = 'vietcards_prefs_v1';
     const DAILY_KEY = 'vietcards_daily_v1';
     const SEED_VERSION_KEY = 'vietcards_seed_version';
-    const CURRENT_SEED_VERSION = 11;
+    const CURRENT_SEED_VERSION = 12;
 
     // Class 1 (51 items) + Class 2 (29 items) = 80 built-in cards
     const DEFAULT_CARDS = [
@@ -1294,12 +1287,12 @@
       { id: 'c1-q-2', lesson: 'Class 1', type: 'word', group: 'Single Consonants · Q', vn: 'Quê', pronunciation: 'gweh (mid, flat)', pronunciationSouth: 'weh (mid, flat)', meaning: 'hometown', example: '', notes: 'Often used as "quê hương" (homeland/hometown).', mastery: 'new' },
       { id: 'c1-r-1', lesson: 'Class 1', type: 'word', group: 'Single Consonants · R', vn: 'Rất', pronunciation: 'zuht (rising, short)', pronunciationSouth: 'ruhk (rising, short)', meaning: 'very', example: '', notes: 'Northern "r" is soft like "z"; Southern is closer to light "r".', mastery: 'new' },
       { id: 'c1-r-2', lesson: 'Class 1', type: 'word', group: 'Single Consonants · R', vn: 'Râu', pronunciation: 'zoh (mid, flat)', pronunciationSouth: 'roh (mid, flat)', meaning: 'beard', example: '', notes: 'Northern "r" = "z".', mastery: 'new' },
-      { id: 'c1-s-1', lesson: 'Class 1', type: 'word', group: 'Single Consonants · S', vn: 'Sai', pronunciation: 'sigh (mid, flat)', meaning: 'wrong', example: '', notes: 'Opposite of "đúng" (right/correct).', mastery: 'new' },
-      { id: 'c1-s-2', lesson: 'Class 1', type: 'word', group: 'Single Consonants · S', vn: 'Số', pronunciation: 'soh (rising)', meaning: 'numbers', example: '', notes: 'With circumflex "ô" like "oh".', mastery: 'new' },
+      { id: 'c1-s-1', lesson: 'Class 1', type: 'word', group: 'Single Consonants · S', vn: 'Sai', pronunciation: 'sigh (mid, flat)', pronunciationSouth: 'shigh (mid, flat — curled s)', meaning: 'wrong', example: '', notes: 'Opposite of "đúng" (right/correct).', mastery: 'new' },
+      { id: 'c1-s-2', lesson: 'Class 1', type: 'word', group: 'Single Consonants · S', vn: 'Số', pronunciation: 'soh (rising)', pronunciationSouth: 'shoh (rising — curled s)', meaning: 'numbers', example: '', notes: 'With circumflex "ô" like "oh".', mastery: 'new' },
       { id: 'c1-t-1', lesson: 'Class 1', type: 'word', group: 'Single Consonants · T', vn: 'Tiền', pronunciation: 'tyehn (falling)', pronunciationSouth: 'tyehng (falling)', meaning: 'money', example: '', notes: 'Unaspirated initial "t" (no puff of air).', mastery: 'new' },
       { id: 'c1-t-2', lesson: 'Class 1', type: 'word', group: 'Single Consonants · T', vn: 'Tuổi', pronunciation: 'twoy (dipping-rising)', meaning: 'age', example: '', notes: 'Used when asking age ("Mấy tuổi?").', mastery: 'new' },
-      { id: 'c1-v-1', lesson: 'Class 1', type: 'word', group: 'Single Consonants · V', vn: 'Vui', pronunciation: 'voo-ee (mid, flat)', meaning: 'happy', example: '', notes: 'Also means "fun" or "joyful".', mastery: 'new' },
-      { id: 'c1-v-2', lesson: 'Class 1', type: 'word', group: 'Single Consonants · V', vn: 'Vợ', pronunciation: 'vuh (low, short)', meaning: 'wife', example: '', notes: 'Dot-below tone (nặng).', mastery: 'new' },
+      { id: 'c1-v-1', lesson: 'Class 1', type: 'word', group: 'Single Consonants · V', vn: 'Vui', pronunciation: 'voo-ee (mid, flat)', pronunciationSouth: 'yoo-ee / voo-ee (mid, flat)', meaning: 'happy', example: '', notes: 'Also means "fun" or "joyful".', mastery: 'new' },
+      { id: 'c1-v-2', lesson: 'Class 1', type: 'word', group: 'Single Consonants · V', vn: 'Vợ', pronunciation: 'vuh (low, short)', pronunciationSouth: 'yuh / vuh (low, short)', meaning: 'wife', example: '', notes: 'Dot-below tone (nặng).', mastery: 'new' },
       { id: 'c1-x-1', lesson: 'Class 1', type: 'word', group: 'Single Consonants · X', vn: 'Xem', pronunciation: 'sehm (mid, flat)', meaning: 'to watch', example: '', notes: '"x" in Vietnamese always sounds like English "s".', mastery: 'new' },
       { id: 'c1-x-2', lesson: 'Class 1', type: 'word', group: 'Single Consonants · X', vn: 'Xôi', pronunciation: 'soy (mid, flat)', meaning: 'sticky rice', example: '', notes: '"x" = "s". Classic Vietnamese breakfast.', mastery: 'new' },
 
@@ -1330,7 +1323,7 @@
       { id: 'c2-num-3', lesson: 'Class 2', type: 'word', group: 'Numbers 0–10', vn: 'Ba', pronunciation: 'bah (mid, flat)', meaning: '3 (three)', example: 'Cho tôi ba ổ bánh mì.', notes: 'Same spelling as "father"—context makes it clear.', mastery: 'new' },
       { id: 'c2-num-4', lesson: 'Class 2', type: 'word', group: 'Numbers 0–10', vn: 'Bốn', pronunciation: 'bohn (rising)', pronunciationSouth: 'bohng (rising)', meaning: '4 (four)', example: '', notes: 'Rising tone (sắc).', mastery: 'new' },
       { id: 'c2-num-5', lesson: 'Class 2', type: 'word', group: 'Numbers 0–10', vn: 'Năm', pronunciation: 'nahm (mid, flat)', meaning: '5 (five)', example: '', notes: 'Flat mid tone.', mastery: 'new' },
-      { id: 'c2-num-6', lesson: 'Class 2', type: 'word', group: 'Numbers 0–10', vn: 'Sáu', pronunciation: 'sow (rising)', meaning: '6 (six)', example: '', notes: 'Like "sow" with a sharp upward tone.', mastery: 'new' },
+      { id: 'c2-num-6', lesson: 'Class 2', type: 'word', group: 'Numbers 0–10', vn: 'Sáu', pronunciation: 'sow (rising)', pronunciationSouth: 'show (rising — curled s)', meaning: '6 (six)', example: '', notes: 'Like "sow" with a sharp upward tone.', mastery: 'new' },
       { id: 'c2-num-7', lesson: 'Class 2', type: 'word', group: 'Numbers 0–10', vn: 'Bảy', pronunciation: 'by (dipping-rising)', meaning: '7 (seven)', example: '', notes: 'Question mark tone (hỏi).', mastery: 'new' },
       { id: 'c2-num-8', lesson: 'Class 2', type: 'word', group: 'Numbers 0–10', vn: 'Tám', pronunciation: 'tahm (rising)', meaning: '8 (eight)', example: '', notes: 'Unaspirated initial "t".', mastery: 'new' },
       { id: 'c2-num-9', lesson: 'Class 2', type: 'word', group: 'Numbers 0–10', vn: 'Chín', pronunciation: 'cheen (rising)', meaning: '9 (nine)', example: '', notes: 'Rising tone (sắc). Unaspirated ch (like in "change" without a puff of air).', mastery: 'new' },
@@ -1347,7 +1340,7 @@
       { id: 'c2-uw-8', lesson: 'Class 2', type: 'phrase', group: 'Ultimate Weapons', vn: 'Bao nhiêu tiền?', pronunciation: 'bow nyehw tyehn', pronunciationSouth: 'bow nyehw tyehng', meaning: 'How much money?', example: '', notes: 'Literally: "how much" + "money". On its own it can sound blunt—add a pronoun or "ạ" with elders.', mastery: 'new' },
       { id: 'c2-uw-9', lesson: 'Class 2', type: 'sentence', group: 'Ultimate Weapons', vn: 'Tôi không hiểu!', pronunciation: 'toy khohm hyehw', meaning: "I don't understand!", example: '', notes: 'Essential rescue phrase when someone speaks too fast.', mastery: 'new' },
       { id: 'c2-uw-10', lesson: 'Class 2', type: 'phrase', group: 'Ultimate Weapons', vn: 'Trời ơi...', pronunciation: 'chuhy uhy (falling, mid)', pronunciationSouth: 'truhy uhy (falling, mid)', meaning: 'Oh my gosh! / Oh no!', example: 'Trời ơi... chỉ có một ổ bánh mì!', notes: 'Expresses shock, frustration, or disbelief.', mastery: 'new' },
-      { id: 'c2-uw-11', lesson: 'Class 2', type: 'phrase', group: 'Ultimate Weapons', vn: 'Vớ va vớ vẩn', pronunciation: 'vuh vah vuh vuhn', meaning: 'Nonsense! / Ridiculous!', example: '', notes: 'Expressive colloquial reduplication from class notes.', mastery: 'new' },
+      { id: 'c2-uw-11', lesson: 'Class 2', type: 'phrase', group: 'Ultimate Weapons', vn: 'Vớ va vớ vẩn', pronunciation: 'vuh vah vuh vuhn', pronunciationSouth: 'vuh vah vuh vuhng', meaning: 'Nonsense! / Ridiculous!', example: '', notes: 'Expressive colloquial reduplication from class notes.', mastery: 'new' },
 
       // === CLASS 2: Tense Markers ===
       { id: 'c2-tm-1', lesson: 'Class 2', type: 'word', group: 'Tense Markers', vn: 'Đã', pronunciation: 'dah (creaky rising)', pronunciationSouth: 'dah (dipping-rising)', meaning: 'Past tense marker (did)', example: 'Tôi đã mua bánh mì.', notes: 'Place before a verb to show past action.', mastery: 'new' },
@@ -1385,9 +1378,9 @@
 
       // === CLASS 3: Age Question & Useful Words ===
       { id: 'c3-age-q', lesson: 'Class 3', type: 'sentence', group: 'Asking Age', vn: 'Bạn bao nhiêu tuổi?', pronunciation: 'bahn bow nyehw twoy?', pronunciationSouth: 'bahng bow nyehw twoy?', meaning: 'How old are you?', example: '<Pronoun> bao nhiêu tuổi?', notes: 'Swap "bạn" with anh, chị, em, chú, cô, ông, or bà!', mastery: 'new' },
-      { id: 'c3-w-va', lesson: 'Class 3', type: 'word', group: 'Core Words', vn: 'Và', pronunciation: 'vah (falling)', meaning: 'and', example: 'Hai ổ có ớt và một ổ không ớt.', notes: 'Falling tone (huyền).', mastery: 'new' },
+      { id: 'c3-w-va', lesson: 'Class 3', type: 'word', group: 'Core Words', vn: 'Và', pronunciation: 'vah (falling)', pronunciationSouth: 'yah / vah (falling)', meaning: 'and', example: 'Hai ổ có ớt và một ổ không ớt.', notes: 'Falling tone (huyền).', mastery: 'new' },
       { id: 'c3-w-blue', lesson: 'Class 3', type: 'phrase', group: 'Colors', vn: 'Xanh dương', pronunciation: 'sanh zuh-uhng', pronunciationSouth: 'sanh yuh-uhng', meaning: 'blue', example: '', notes: 'Literally "ocean blue" (as opposed to xanh lá = green).', mastery: 'new' },
-      { id: 'c3-w-yellow', lesson: 'Class 3', type: 'word', group: 'Colors', vn: 'Vàng', pronunciation: 'vahng (falling)', meaning: 'yellow (also: gold)', example: '', notes: 'Falling tone (huyền).', mastery: 'new' },
+      { id: 'c3-w-yellow', lesson: 'Class 3', type: 'word', group: 'Colors', vn: 'Vàng', pronunciation: 'vahng (falling)', pronunciationSouth: 'yahng / vahng (falling)', meaning: 'yellow (also: gold)', example: '', notes: 'Falling tone (huyền).', mastery: 'new' },
 
       // === CLASS 3: Two-Digit Numbers & Rules ===
       { id: 'c3-num-11', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Mười một', pronunciation: 'muh-uy moht', pronunciationSouth: 'mùy mohk', meaning: '11 (eleven)', example: '', notes: '10 + 1. Keep "một" for 11 (only switch to "mốt" from 21 onward).', mastery: 'new' },
@@ -1399,7 +1392,7 @@
       { id: 'c3-num-24', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Hai mươi tư', pronunciation: 'high muh-uy tuh', meaning: '24 (twenty-four)', example: '', notes: '4 changes from "bốn" → "tư" from 24 onward (optional).', mastery: 'new' },
       { id: 'c3-num-34', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Ba mươi bốn (Ba tư)', pronunciation: 'bah muh-uy bohn / bah tuh', meaning: '34 (thirty-four)', example: '', notes: 'Casual shortcut: "mươi" can be skipped ("Ba tư").', mastery: 'new' },
       { id: 'c3-num-55', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Năm mươi lăm', pronunciation: 'nahm muh-uy lahm', meaning: '55 (fifty-five)', example: '', notes: 'First 5 = "năm", second 5 = "lăm".', mastery: 'new' },
-      { id: 'c3-num-60', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Sáu mươi', pronunciation: 'sow muh-uy', meaning: '60 (sixty)', example: '', notes: 'From the Class 3 matching exercise.', mastery: 'new' },
+      { id: 'c3-num-60', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Sáu mươi', pronunciation: 'sow muh-uy', pronunciationSouth: 'show muh-uy', meaning: '60 (sixty)', example: '', notes: 'From the Class 3 matching exercise.', mastery: 'new' },
       { id: 'c3-num-72', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Bảy mươi hai', pronunciation: 'by muh-uy high', meaning: '72 (seventy-two)', example: '', notes: 'From the Class 3 matching exercise.', mastery: 'new' },
       { id: 'c3-num-90', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Chín mươi', pronunciation: 'cheen muh-uy', meaning: '90 (ninety)', example: '', notes: 'Unaspirated ch in "chín".', mastery: 'new' },
       { id: 'c3-num-91', lesson: 'Class 3', type: 'phrase', group: 'Numbers 11–99', vn: 'Chín mươi mốt (Chín mốt)', pronunciation: 'cheen muh-uy moht / cheen moht', meaning: '91 (ninety-one)', example: '', notes: '"mươi" can be skipped in casual speech.', mastery: 'new' },
@@ -1454,7 +1447,7 @@
       { id: 'c5-wi-ngayvv', lesson: 'Class 5', type: 'phrase', group: 'Wishes (Chúc...)', vn: 'Chúc một ngày vui vẻ', pronunciation: 'chook moht ngay voo-ee veh', pronunciationSouth: 'chook mohk ngay voo-ee dzeh', meaning: 'Wish you a happy day', example: 'Chúc anh một ngày vui vẻ!', notes: 'Add a pronoun after "Chúc".', mastery: 'new' },
       { id: 'c5-wi-maukhoe', lesson: 'Class 5', type: 'phrase', group: 'Wishes (Chúc...)', vn: 'Chúc mau khoẻ', pronunciation: 'chook mow khweh', meaning: 'Get well soon', example: 'Chúc chị mau khoẻ!', notes: '"mau" = quickly, "khoẻ" = well/healthy.', mastery: 'new' },
       { id: 'c5-wi-cmsn', lesson: 'Class 5', type: 'phrase', group: 'Wishes (Chúc...)', vn: 'Chúc mừng sinh nhật', pronunciation: 'chook muhng seenh nyuht', pronunciationSouth: 'chook muhng seenh nyuhk', meaning: 'Happy birthday', example: 'Chúc mừng sinh nhật bạn!', notes: 'Standard birthday greeting.', mastery: 'new' },
-      { id: 'c5-wi-snvv', lesson: 'Class 5', type: 'phrase', group: 'Wishes (Chúc...)', vn: 'Chúc sinh nhật vui vẻ', pronunciation: 'chook seenh nyuht voo-ee veh', meaning: 'Wish you a happy birthday', example: 'Chúc em sinh nhật vui vẻ!', notes: 'Casual/warm alternative to "Chúc mừng sinh nhật".', mastery: 'new' },
+      { id: 'c5-wi-snvv', lesson: 'Class 5', type: 'phrase', group: 'Wishes (Chúc...)', vn: 'Chúc sinh nhật vui vẻ', pronunciation: 'chook seenh nyuht voo-ee veh', pronunciationSouth: 'chook seenh nyuhk voo-ee veh', meaning: 'Wish you a happy birthday', example: 'Chúc em sinh nhật vui vẻ!', notes: 'Casual/warm alternative to "Chúc mừng sinh nhật".', mastery: 'new' },
 
       // === CLASS 5: Check-in & Yes/No Phrases ===
       { id: 'c5-yn-khoe', lesson: 'Class 5', type: 'word', group: 'Check-in & Yes/No', vn: 'Khoẻ', pronunciation: 'khweh (dipping-rising)', meaning: 'well / healthy / fine', example: 'Anh khoẻ / không khoẻ / bình thường.', notes: 'No "to be" verb before adjectives in Vietnamese.', mastery: 'new' },
@@ -1607,7 +1600,7 @@
       { id: 'c8-mo', lesson: 'Class 8', type: 'word', group: 'Drinks & Quán Nhậu', vn: 'Mơ', pronunciation: 'muh (mid, flat)', meaning: 'apricot (also: to dream)', example: 'Rượu mơ (apricot wine)', notes: 'Relaxed unrounded "ơ".', mastery: 'new' },
       { id: 'c8-man', lesson: 'Class 8', type: 'word', group: 'Drinks & Quán Nhậu', vn: 'Mận', pronunciation: 'muhn (low, short)', pronunciationSouth: 'muhng (low, short)', meaning: 'plum', example: 'Rượu mận (plum wine)', notes: 'Short â + nặng tone.', mastery: 'new' },
       { id: 'c8-dautam', lesson: 'Class 8', type: 'phrase', group: 'Drinks & Quán Nhậu', vn: 'Dâu tằm', pronunciation: 'zoh tahm', pronunciationSouth: 'yoh tahm', meaning: 'mulberry', example: 'Rượu dâu tằm (mulberry wine)', notes: 'Popular Dalat / northern fruit wine!', mastery: 'new' },
-      { id: 'c8-dakhong', lesson: 'Class 8', type: 'phrase', group: 'Drinks & Quán Nhậu', vn: 'Đã không + [Verb]', pronunciation: 'dah khohm', meaning: 'did not (past negative)', example: 'Tôi đã không uống bia.', notes: 'Board underlined "đã không" for negating a past action.', mastery: 'new' },
+      { id: 'c8-dakhong', lesson: 'Class 8', type: 'phrase', group: 'Drinks & Quán Nhậu', vn: 'Đã không + [Verb]', pronunciation: 'dah khohm', pronunciationSouth: 'dah (dipping-rising) khohm', meaning: 'did not (past negative)', example: 'Tôi đã không uống bia.', notes: 'Board underlined "đã không" for negating a past action.', mastery: 'new' },
       { id: 'c8-bia', lesson: 'Class 8', type: 'word', group: 'Drinks & Quán Nhậu', vn: 'Bia', pronunciation: 'bee-ah', meaning: 'beer', example: 'Bạn đã uống bao nhiêu bia?', notes: 'Repeat from Classes 5 & 7.', mastery: 'new' },
       { id: 'c8-uong', lesson: 'Class 8', type: 'word', group: 'Drinks & Quán Nhậu', vn: 'Uống', pronunciation: 'ooh-uhng (rising)', pronunciationSouth: 'ung / uohng (rising)', meaning: 'to drink', example: 'Tôi đã không uống bia.', notes: 'Repeat from Classes 5 & 7.', mastery: 'new' },
       { id: 'c8-meo', lesson: 'Class 8', type: 'phrase', group: 'Drinks & Quán Nhậu', vn: 'Con mèo', pronunciation: 'gawn meh-oh', meaning: 'cat', example: 'Bạn có bao nhiêu con mèo? — Tôi có 1 con mèo.', notes: 'Repeat from Classes 5 & 7.', mastery: 'new' },
@@ -2648,7 +2641,6 @@
           ? 'dialect-btn px-2.5 py-1.5 rounded-lg transition-colors bg-lacquer text-white shadow-xs'
           : 'dialect-btn px-2.5 py-1.5 rounded-lg transition-colors text-muted hover:text-ink';
       });
-      if (typeof populateVoiceSelector === 'function') populateVoiceSelector();
     }
 
     // Non-destructive load + automatic migration for new built-in lessons
@@ -2810,63 +2802,88 @@
       return cachedViVoices;
     }
 
-    function pickVietnameseVoice(dialect) {
-      const viVoices = refreshVietnameseVoices();
-      if (!viVoices.length) return { voice: null, count: 0, matchedDialect: false, voices: [] };
-      const isSouth = dialect === 'south';
-      const savedName = isSouth ? (prefs.voiceSouth || '') : (prefs.voiceNorth || '');
-      if (savedName) {
-        const manual = viVoices.find(v => v.name === savedName);
-        if (manual) return { voice: manual, count: viVoices.length, matchedDialect: true, voices: viVoices };
-      }
-      const southRe = /linh|hoaimy|hoai my|south|saigon|sài gòn|miền nam/i;
-      const northRe = /\ban\b|namminh|nam minh|google.*tiếng việt|google.*viet|north|hanoi|hà nội|miền bắc/i;
-      const primaryRe = isSouth ? southRe : northRe;
-      const oppositeRe = isSouth ? northRe : southRe;
-
-      const matches = viVoices.filter(v => primaryRe.test(v.name));
-      if (matches.length) {
-        const preferred = matches.find(v => /premium|enhanced|natural/i.test(v.name)) || matches[0];
-        return { voice: preferred, count: viVoices.length, matchedDialect: true, voices: viVoices };
-      }
-      const nonOpposite = viVoices.find(v => !oppositeRe.test(v.name));
-      return { voice: nonOpposite || viVoices[0], count: viVoices.length, matchedDialect: false, voices: viVoices };
-    }
-
-    function populateVoiceSelector() {
-      const sel = document.getElementById('study-voice-select');
-      const notice = document.getElementById('study-voice-notice');
-      if (!sel) return;
-      const isSouth = prefs.dialect === 'south';
-      const picked = pickVietnameseVoice(prefs.dialect);
-      const savedName = isSouth ? (prefs.voiceSouth || '') : (prefs.voiceNorth || '');
-      const autoLabel = picked.voice ? `🎙️ Auto (${picked.voice.name})` : '🎙️ Voice: System default';
-      const opts = [`<option value="">${escapeHtml(autoLabel)}</option>`];
-      picked.voices.forEach(v => {
-        opts.push(`<option value="${escapeHtml(v.name)}">🎙️ ${escapeHtml(v.name)}</option>`);
-      });
-      sel.innerHTML = opts.join('');
-      sel.value = picked.voices.some(v => v.name === savedName) ? savedName : '';
-
-      if (notice) {
-        if (isSouth && !picked.matchedDialect) {
-          const foundNames = picked.voices.length ? picked.voices.map(v => v.name).join(', ') : 'none detected';
-          notice.innerHTML = `<strong>Southern audio note:</strong> Written hints are in <strong>Southern</strong>, but this browser only exposes <code>${escapeHtml(foundNames)}</code> for Vietnamese speech. For spoken Southern audio on Mac/iPhone, download <strong>Linh</strong> in <em>System Settings → Accessibility → Spoken Content → Voices → Vietnamese</em> (or open in Safari).`;
-          notice.classList.remove('hidden');
-        } else {
-          notice.classList.add('hidden');
-        }
-      }
-    }
-
     if ('speechSynthesis' in window) {
       refreshVietnameseVoices();
-      const onVoicesReady = () => { refreshVietnameseVoices(); populateVoiceSelector(); };
       if (typeof window.speechSynthesis.addEventListener === 'function') {
-        window.speechSynthesis.addEventListener('voiceschanged', onVoicesReady);
+        window.speechSynthesis.addEventListener('voiceschanged', refreshVietnameseVoices);
       } else {
-        window.speechSynthesis.onvoiceschanged = onVoicesReady;
+        window.speechSynthesis.onvoiceschanged = refreshVietnameseVoices;
       }
+    }
+
+    function pickVietnameseVoice(dialect) {
+      const viVoices = refreshVietnameseVoices();
+      if (!viVoices.length) return { voice: null, isNativeSouth: false };
+      const isSouth = dialect === 'south';
+      // Only voices genuinely trained on Southern (Saigon) speech qualify as native Southern
+      const nativeSouthRe = /hoaimy|hoai my|south|saigon|sài gòn|miền nam/i;
+      const northRe = /\ban\b|namminh|nam minh|google.*tiếng việt|google.*viet|linh|north|hanoi|hà nội|miền bắc/i;
+
+      if (isSouth) {
+        const southMatches = viVoices.filter(v => nativeSouthRe.test(v.name));
+        if (southMatches.length) {
+          const preferred = southMatches.find(v => /premium|enhanced|natural/i.test(v.name)) || southMatches[0];
+          return { voice: preferred, isNativeSouth: true };
+        }
+        const fallback = viVoices.find(v => /premium|enhanced|natural/i.test(v.name)) || viVoices[0];
+        return { voice: fallback, isNativeSouth: false };
+      }
+
+      const northMatches = viVoices.filter(v => northRe.test(v.name));
+      if (northMatches.length) {
+        const preferred = northMatches.find(v => /premium|enhanced|natural/i.test(v.name)) || northMatches[0];
+        return { voice: preferred, isNativeSouth: false };
+      }
+      return { voice: viVoices[0], isNativeSouth: false };
+    }
+
+    // Phonetic Southern (Saigon) speech adapter when the browser lacks a native Southern TTS voice:
+    // Applies authentic Saigon sound shifts (ngã->hỏi merger, d-/gi-->y-, qu-->o-/u-, final -n/-t -> -ng/-c)
+    function adaptVietnameseForSouthernSpeech(text) {
+      if (!text) return text;
+      const ngaToHoi = {
+        'ã':'ả','Ã':'Ả', 'ẵ':'ẳ','Ẵ':'Ẳ', 'ẫ':'ẩ','Ẫ':'Ẩ',
+        'ẽ':'ẻ','Ẽ':'Ẻ', 'ễ':'ể','Ễ':'Ể',
+        'ĩ':'ỉ','Ĩ':'Ỉ',
+        'õ':'ỏ','Õ':'Ỏ', 'ỗ':'ổ','Ỗ':'Ổ', 'ỡ':'ở','Ỡ':'Ở',
+        'ũ':'ủ','Ũ':'Ủ', 'ữ':'ử','Ữ':'Ử',
+        'ỹ':'ỷ','Ỹ':'Ỷ'
+      };
+
+      function transformSyllable(word) {
+        let s = word.replace(/[ãÃẵẴẫẪẽẼễỄĩĨõÕỗỖỡỠũŨữỮỹỸ]/g, ch => ngaToHoi[ch] || ch);
+        const lower = s.toLowerCase();
+        const isCap = s[0] && s[0] !== s[0].toLowerCase();
+
+        // Initial gi- -> y- (gia->ya, giá->yá, giờ->yờ, giúp->yúp, gì->yì, gìn->yìn)
+        if (/^gi[aàảáạăằẳắặâầẩấậeèẻéẹêềểếệoòỏóọôồổốộơờởớợuùủúụưừửứự]/i.test(lower)) {
+          s = (isCap ? 'Y' : 'y') + s.slice(2);
+        } else if (/^g[iìỉíị]($|[bcdfghklmnpqrstvwxz])/i.test(lower)) {
+          s = (isCap ? 'Y' : 'y') + s.slice(1);
+        }
+        // Initial d- (not đ-) -> y- (dễ->yể, dao->yao, du->yu, dạy->yạy)
+        else if (/^d[aàảáạăằẳắặâầẩấậeèẻéẹêềểếệiìỉíịoòỏóọôồổốộơờởớợuùủúụưừửứựyỳỷýỵ]/i.test(lower)) {
+          s = (isCap ? 'Y' : 'y') + s.slice(1);
+        }
+        // Initial qu- -> soft w- (quà->oà, quê->uê, quả->oả, quán->oáng)
+        else if (/^qu[aàảáạăằẳắặ]/i.test(lower)) {
+          s = (isCap ? 'O' : 'o') + s.slice(2);
+        } else if (/^qu[âầẩấậeèẻéẹêềểếệiìỉíịoòỏóọôồổốộơờởớợyỳỷýỵ]/i.test(lower)) {
+          s = (isCap ? 'U' : 'u') + s.slice(2);
+        }
+
+        // Southern final -n -> -ng and -t -> -c after non-front vowels & diphthongs (plus -et -> -ec)
+        const l2 = s.toLowerCase();
+        if (/(i[êềểếệ]|u[ôồổốộ]|ư[ơờởớợ]|[aàảáạăằẳắặâầẩấậoòỏóọôồổốộơờởớợuùủúụưừửứự])n$/i.test(l2)) {
+          s = s.slice(0, -1) + 'ng';
+        } else if (/(i[êềểếệ]|u[ôồổốộ]|ư[ơờởớợ]|[aàảáạăằẳắặâầẩấậeèẻéẹoòỏóọôồổốộơờởớợuùủúụưừửứự])t$/i.test(l2)) {
+          s = s.slice(0, -1) + 'c';
+        }
+
+        return s;
+      }
+
+      return text.replace(/[A-Za-zÀ-ỹĐđ]+/g, transformSyllable);
     }
 
     function speakVietnamese(text, onEnd, forceSlow = false) {
@@ -2876,9 +2893,12 @@
         return;
       }
       const runSpeak = () => {
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.rate = (forceSlow || prefs.slowAudio) ? 0.65 : 0.9;
         const picked = pickVietnameseVoice(prefs.dialect);
+        const spokenText = (prefs.dialect === 'south' && !picked.isNativeSouth)
+          ? adaptVietnameseForSouthernSpeech(text)
+          : text;
+        const utter = new SpeechSynthesisUtterance(spokenText);
+        utter.rate = (forceSlow || prefs.slowAudio) ? 0.65 : 0.9;
         if (picked.voice) {
           utter.voice = picked.voice;
           utter.lang = picked.voice.lang || 'vi-VN';
@@ -3856,12 +3876,7 @@
       if (activeTab === 'lab') renderLabView();
       if (activeTab === 'library') renderLibrary();
       const label = prefs.dialect === 'south' ? 'Southern (Saigon)' : 'Northern (Hanoi)';
-      const picked = pickVietnameseVoice(prefs.dialect);
-      if (picked.count === 1 && !picked.matchedDialect && picked.voice) {
-        showToast(`${label} hints on · Browser has 1 audio voice (${picked.voice.name})`);
-      } else {
-        showToast(`Pronunciation: ${label}`);
-      }
+      showToast(`Pronunciation: ${label}`);
     });
 
     // Study controls
@@ -6171,13 +6186,6 @@
       e.stopPropagation();
       const card = cards.find(c => c.id === studyQueue[currentIndex]);
       if (card && card.example) speakVietnamese(card.example);
-    });
-    document.getElementById('study-voice-select')?.addEventListener('change', (e) => {
-      if (prefs.dialect === 'south') prefs.voiceSouth = e.target.value;
-      else prefs.voiceNorth = e.target.value;
-      savePrefs();
-      populateVoiceSelector();
-      showToast(e.target.value ? `Audio voice set to ${e.target.value}` : 'Audio voice set to Auto');
     });
     document.getElementById('btn-slow-audio')?.addEventListener('click', () => {
       prefs.slowAudio = !prefs.slowAudio;
