@@ -166,7 +166,7 @@
               <span class="text-xs font-semibold uppercase tracking-wider text-lacquer">Daily Active Recall</span>
               <span id="today-date-label" class="text-xs text-muted"></span>
             </div>
-            <h1 class="font-display text-xl sm:text-2xl font-bold text-ink mt-0.5">3× Daily Vietnamese Drill</h1>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-ink mt-0.5">Daily Vietnamese Drill</h1>
             <p id="today-subtitle" class="text-xs sm:text-sm text-muted mt-0.5">1 grammar rule · 3 translated sentences · 16 typed words</p>
           </div>
           <div class="flex items-center gap-2">
@@ -175,14 +175,14 @@
               <div class="text-[10px] font-semibold uppercase tracking-wider text-amber-700 mt-1">Day Streak</div>
             </div>
             <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-center min-w-[78px]">
-              <div id="today-done-val" class="text-lg font-bold text-jade leading-none">0/3</div>
+              <div id="today-done-val" class="text-lg font-bold text-jade leading-none">0/1</div>
               <div class="text-[10px] font-semibold uppercase tracking-wider text-jade mt-1">Today</div>
             </div>
           </div>
         </div>
 
         <!-- 3 Daily Slot Pills -->
-        <div id="today-slot-pills" class="grid grid-cols-3 gap-2"></div>
+        <div id="today-slot-pills" class="grid grid-cols-1 gap-2"></div>
 
         <!-- Quick Utility Row -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
@@ -194,7 +194,7 @@
             </button>
             <button id="btn-today-ics" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-paper hover:bg-stone-100 text-ink font-medium transition-colors">
               <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-lacquer"></i>
-              <span>Add 3× Reminders (.ics)</span>
+              <span>Add Daily Reminder (.ics)</span>
             </button>
             <button id="btn-today-accent-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-paper hover:bg-stone-100 text-ink font-medium transition-colors">
               <i data-lucide="keyboard" class="w-3.5 h-3.5 text-jade"></i>
@@ -207,8 +207,12 @@
           </div>
           <div class="flex items-center gap-2">
             <span id="today-best-streak" class="text-xs text-muted">Best: 0d</span>
+            <button id="btn-today-shuffle-words" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-stone-200 bg-paper hover:bg-stone-100 text-xs font-semibold text-ink transition-colors">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5 text-lacquer"></i>
+              <span>Shuffle Words</span>
+            </button>
             <button id="btn-today-reroll" type="button" class="text-xs font-medium text-muted hover:text-lacquer underline underline-offset-2 transition-colors">
-              Regenerate Slot
+              New Drill
             </button>
           </div>
         </div>
@@ -625,6 +629,10 @@
               <button type="button" data-dialect="north" class="dialect-btn px-2.5 py-1.5 rounded-lg transition-colors">North</button>
               <button type="button" data-dialect="south" class="dialect-btn px-2.5 py-1.5 rounded-lg transition-colors">South</button>
             </div>
+            <button type="button" id="btn-dlg-shuffle" class="px-3 py-2 rounded-xl border border-stone-200 bg-paper hover:bg-stone-100 text-xs sm:text-sm font-semibold text-ink transition-colors flex items-center gap-1.5" title="Shuffle dialogues or sentence deck">
+              <i data-lucide="shuffle" class="w-4 h-4 text-lacquer"></i>
+              <span>Shuffle</span>
+            </button>
             <button type="button" id="btn-edit-dialogue" class="p-2 rounded-xl border border-stone-200 bg-paper hover:bg-stone-100 text-muted hover:text-ink transition-colors" title="Edit current scene">
               <i data-lucide="pencil" class="w-4 h-4"></i>
             </button>
@@ -643,6 +651,7 @@
             <button type="button" data-dlg-mode="roleplay" class="dlg-mode-btn px-3 py-1.5 rounded-lg transition-colors">Roleplay</button>
             <button type="button" data-dlg-mode="script" class="dlg-mode-btn px-3 py-1.5 rounded-lg transition-colors">Full Script</button>
             <button type="button" data-dlg-mode="order" class="dlg-mode-btn px-3 py-1.5 rounded-lg transition-colors">Sequence Quiz</button>
+            <button type="button" data-dlg-mode="sentences" class="dlg-mode-btn px-3 py-1.5 rounded-lg transition-colors">Sentences (70)</button>
           </div>
           <p id="dlg-subtitle" class="text-xs text-muted"></p>
         </div>
@@ -784,6 +793,71 @@
           </div>
 
           <div id="order-status" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+        </div>
+      </div>
+
+      <!-- MODE 4: 70-SENTENCE PRACTICE DECK -->
+      <div id="dlg-panel-sentences" class="hidden space-y-4">
+        <div class="bg-surface rounded-2xl border border-stone-200 p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="sent-lesson-filter" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-paper text-xs sm:text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-lacquer/30">
+                <option value="all">All Lessons (70)</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 1">Class 1</option>
+              </select>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium text-ink cursor-pointer select-none px-2.5 py-1.5 rounded-xl border border-stone-200 bg-paper">
+                <input id="chk-sent-audio-first" type="checkbox" class="rounded border-stone-300 text-lacquer focus:ring-lacquer/40" />
+                <span>Ears-First (hide text)</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="sent-counter" class="text-xs font-semibold text-muted">1 / 70</span>
+              <button type="button" id="btn-sent-shuffle" class="px-3 py-1.5 rounded-xl bg-lacquer hover:bg-lacquer-hover text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                <span>Shuffle</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sent-card-stage" class="rounded-2xl border border-saffron-border/70 bg-gradient-to-br from-amber-50/50 to-white p-5 sm:p-8 text-center space-y-4">
+            <div class="flex items-center justify-center gap-2">
+              <span id="sent-pill-lesson" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-saffron-soft text-saffron border border-saffron-border/60"></span>
+              <span id="sent-pill-topic" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-muted"></span>
+            </div>
+
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" id="btn-sent-play" class="px-4 py-2.5 rounded-xl bg-lacquer hover:bg-lacquer-hover text-white text-sm font-semibold inline-flex items-center gap-2 shadow-xs">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>Listen</span>
+              </button>
+              <button type="button" id="btn-sent-play-slow" class="px-3.5 py-2.5 rounded-xl border border-stone-200 bg-paper hover:bg-stone-100 text-sm font-semibold text-ink">
+                🐢 Slow
+              </button>
+            </div>
+
+            <div id="sent-text-wrap" class="space-y-2 py-2">
+              <p id="sent-vn" class="text-2xl sm:text-3xl font-bold text-ink leading-snug"></p>
+              <p id="sent-pron" class="text-sm font-medium text-lacquer"></p>
+              <p id="sent-en" class="text-base text-muted font-medium"></p>
+            </div>
+
+            <button type="button" id="btn-sent-reveal" class="hidden px-4 py-2 rounded-xl border border-lacquer/30 bg-lacquer-soft text-lacquer text-xs sm:text-sm font-semibold">
+              Reveal Vietnamese &amp; English
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" id="btn-sent-prev" class="px-4 py-2 rounded-xl border border-stone-200 bg-paper hover:bg-stone-100 text-xs sm:text-sm font-semibold text-ink">← Previous</button>
+            <button type="button" id="btn-sent-next" class="px-4 py-2 rounded-xl bg-lacquer hover:bg-lacquer-hover text-white text-xs sm:text-sm font-semibold">Next Sentence →</button>
+          </div>
         </div>
       </div>
 
@@ -1257,7 +1331,7 @@
     const PREFS_KEY = 'vietcards_prefs_v1';
     const DAILY_KEY = 'vietcards_daily_v1';
     const SEED_VERSION_KEY = 'vietcards_seed_version';
-    const CURRENT_SEED_VERSION = 12;
+    const CURRENT_SEED_VERSION = 13;
 
     // Class 1 (51 items) + Class 2 (29 items) = 80 built-in cards
     const DEFAULT_CARDS = [
@@ -1605,6 +1679,52 @@
       { id: 'c8-uong', lesson: 'Class 8', type: 'word', group: 'Drinks & Quán Nhậu', vn: 'Uống', pronunciation: 'ooh-uhng (rising)', pronunciationSouth: 'ung / uohng (rising)', meaning: 'to drink', example: 'Tôi đã không uống bia.', notes: 'Repeat from Classes 5 & 7.', mastery: 'new' },
       { id: 'c8-meo', lesson: 'Class 8', type: 'phrase', group: 'Drinks & Quán Nhậu', vn: 'Con mèo', pronunciation: 'gawn meh-oh', meaning: 'cat', example: 'Bạn có bao nhiêu con mèo? — Tôi có 1 con mèo.', notes: 'Repeat from Classes 5 & 7.', mastery: 'new' },
       { id: 'c8-bangai', lesson: 'Class 8', type: 'phrase', group: 'Drinks & Quán Nhậu', vn: 'Bạn gái', pronunciation: 'bahn gai', pronunciationSouth: 'bahng gai', meaning: 'girlfriend', example: 'Bạn có bao nhiêu bạn gái? — Tôi có 1 bạn gái.', notes: 'Repeat from Classes 5 & 7.', mastery: 'new' },
+      // === CLASS 9 (Distilled New Items — No Class 8 Repeats) ===
+      // Pronunciation & Dining Places
+      { id: 'c9-ao-rule', lesson: 'Class 9', type: 'phrase', group: 'Pronunciation & Places', vn: 'ao (= s/ou/nd)', pronunciation: 'ow (like "sound")', pronunciationSouth: 'ow (like "sound")', meaning: 'Pronounce "ao" like "ou" in English "sound"', example: 'Chào · Bao nhiêu · Giáo viên', notes: 'Board note (top-left): ao = s/ou/nd.', mastery: 'new' },
+      { id: 'c9-nhahang', lesson: 'Class 9', type: 'phrase', group: 'Pronunciation & Places', vn: 'Nhà hàng', pronunciation: 'nyah hahng', pronunciationSouth: 'nyah hahng', meaning: 'restaurant', example: 'Tôi làm phục vụ ở nhà hàng.', notes: 'More formal sit-down restaurant (vs. quán ăn).', mastery: 'new' },
+      { id: 'c9-quancaphe', lesson: 'Class 9', type: 'phrase', group: 'Pronunciation & Places', vn: 'Quán cà phê', pronunciation: 'gwahn gah feh', pronunciationSouth: 'wahng gah feh', meaning: 'coffee shop / café', example: 'Em uống ở quán cà phê.', notes: 'Added under phục vụ (= serve).', mastery: 'new' },
+      { id: 'c9-quanan', lesson: 'Class 9', type: 'phrase', group: 'Pronunciation & Places', vn: 'Quán ăn', pronunciation: 'gwahn ahn', pronunciationSouth: 'wahng ahng', meaning: 'casual eatery / local restaurant', example: 'Quán ăn này ngon lắm!', notes: 'Casual local spot (vs. nhà hàng).', mastery: 'new' },
+      { id: 'c9-nvit', lesson: 'Class 9', type: 'phrase', group: 'Pronunciation & Places', vn: 'Nhân viên IT / marketing', pronunciation: 'nyuhn vyehn IT / marketing', pronunciationSouth: 'nyuhng dzyehng IT / marketing', meaning: 'IT / marketing staff', example: 'Chị là nhân viên marketing.', notes: 'Pattern: nhân viên + [field/department].', mastery: 'new' },
+      // Nationality
+      { id: 'c9-nuoc', lesson: 'Class 9', type: 'word', group: 'Nationality', vn: 'Nước', pronunciation: 'nuh-uhk (rising)', pronunciationSouth: 'nuh-uhk (rising)', meaning: 'country (also: water)', example: 'Bạn là người nước nào?', notes: 'Context tells you whether it means country or water.', mastery: 'new' },
+      { id: 'c9-nguoinuocnao', lesson: 'Class 9', type: 'sentence', group: 'Nationality', vn: 'Bạn là người nước nào?', pronunciation: 'bahn lah nguh-uy nuh-uhk now?', pronunciationSouth: 'bahng lah nguh-uy nuh-uhk now?', meaning: 'What nationality are you? / Which country are you from?', example: 'Anh là người Mỹ. / Chị là người Úc.', notes: 'người (person) + nước (country) + nào (which).', mastery: 'new' },
+      { id: 'c9-nguoimy', lesson: 'Class 9', type: 'phrase', group: 'Nationality', vn: 'Người Mỹ', pronunciation: 'nguh-uy mee (creaky)', pronunciationSouth: 'nguh-uy mee (dipping-rising)', meaning: 'American (person)', example: 'Anh là người Mỹ.', notes: 'Add người before any country name for nationality.', mastery: 'new' },
+      { id: 'c9-nguoiuc', lesson: 'Class 9', type: 'phrase', group: 'Nationality', vn: 'Người Úc', pronunciation: 'nguh-uy ook (rising)', pronunciationSouth: 'nguh-uy ook (rising)', meaning: 'Australian (person)', example: 'Chị là người Úc.', notes: 'Mỹ and Úc were bracketed together on the board.', mastery: 'new' },
+      { id: 'c9-nguoivn', lesson: 'Class 9', type: 'sentence', group: 'Nationality', vn: 'Bạn có bạn gái người Việt Nam không?', pronunciation: 'bahn gaw bahn gai nguh-uy vyet nahm khohm?', pronunciationSouth: 'bahng gaw bahng gai nguh-uy vyek nahm khohm?', meaning: 'Do you have a Vietnamese girlfriend?', example: 'Có, bạn gái tôi là người VN.', notes: 'Board note: người VN = Vietnamese.', mastery: 'new' },
+      // Relationship Status & Family
+      { id: 'c9-vo', lesson: 'Class 9', type: 'word', group: 'Relationship & Family', vn: 'Vợ', pronunciation: 'vuh (low, short)', pronunciationSouth: 'yuh / vuh (low, short)', meaning: 'wife', example: 'Tôi đã có vợ rồi.', notes: 'Paired with chồng (husband).', mastery: 'new' },
+      { id: 'c9-chong', lesson: 'Class 9', type: 'word', group: 'Relationship & Family', vn: 'Chồng', pronunciation: 'chohm (falling)', pronunciationSouth: 'chohm (falling)', meaning: 'husband', example: 'Con có chồng rồi.', notes: 'Common reply to "đã có chồng chưa?".', mastery: 'new' },
+      { id: 'c9-giadinh', lesson: 'Class 9', type: 'phrase', group: 'Relationship & Family', vn: 'Gia đình', pronunciation: 'zah deenh', pronunciationSouth: 'yah deenh', meaning: 'family', example: 'Gia đình bạn ở đâu?', notes: 'North gi = z · South gi = y.', mastery: 'new' },
+      { id: 'c9-dacochua', lesson: 'Class 9', type: 'sentence', group: 'Relationship & Family', vn: 'Bạn (đã) có <...> chưa?', pronunciation: 'bahn (dah) gaw ... chuh-ah?', pronunciationSouth: 'bahng (dah) gaw ... chuh-ah?', meaning: 'Have you had <...> (yet)?', example: 'Bạn đã có bạn trai chưa?', notes: 'Answer "Chưa" (not yet) or "(Có) rồi" (already).', mastery: 'new' },
+      { id: 'c9-chua', lesson: 'Class 9', type: 'word', group: 'Relationship & Family', vn: 'Chưa', pronunciation: 'chuh-ah (mid, flat)', pronunciationSouth: 'chuh-ah (mid, flat)', meaning: 'not yet', example: 'Tôi chưa có bạn trai.', notes: 'Used to answer "... chưa?" questions negatively.', mastery: 'new' },
+      { id: 'c9-roi', lesson: 'Class 9', type: 'word', group: 'Relationship & Family', vn: 'Rồi', pronunciation: 'zoy (falling)', pronunciationSouth: 'roy (falling)', meaning: 'already', example: 'Con có chồng rồi.', notes: 'North r = z · South r = light r.', mastery: 'new' },
+      { id: 'c9-chet', lesson: 'Class 9', type: 'word', group: 'Relationship & Family', vn: 'Chết', pronunciation: 'cheht (rising)', pronunciationSouth: 'chehk (rising)', meaning: 'to die (blunt)', example: 'Use "qua đời" for people politely.', notes: 'Direct/casual; prefer "qua đời" for passing away.', mastery: 'new' },
+      { id: 'c9-quadoi', lesson: 'Class 9', type: 'phrase', group: 'Relationship & Family', vn: 'Qua đời', pronunciation: 'gwah duhy', pronunciationSouth: 'wah duhy', meaning: 'to pass away (polite)', example: 'Vợ chú qua đời rồi.', notes: 'Gentle, respectful way to say someone died.', mastery: 'new' },
+      // Countries (15)
+      { id: 'c9-vietnam', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Việt Nam', pronunciation: 'vyet nahm', pronunciationSouth: 'vyek nahm', meaning: 'Vietnam', example: 'Tôi thích Việt Nam.', notes: 'Flag chart.', mastery: 'new' },
+      { id: 'c9-nhatban', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Nhật Bản', pronunciation: 'nyuht bahn', pronunciationSouth: 'nyuhk bahng', meaning: 'Japan', example: 'Cô ấy là người Nhật Bản.', notes: 'Underlined on the board.', mastery: 'new' },
+      { id: 'c9-hanquoc', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Hàn Quốc', pronunciation: 'hahn gwohk', pronunciationSouth: 'hahng wohk', meaning: 'South Korea', example: 'Tôi thích đồ ăn Hàn Quốc.', notes: 'South qu = w.', mastery: 'new' },
+      { id: 'c9-trungquoc', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Trung Quốc', pronunciation: 'choong gwohk', pronunciationSouth: 'troong wohk', meaning: 'China', example: 'Bạn tôi là người Trung Quốc.', notes: 'South tr = retroflex tr, qu = w.', mastery: 'new' },
+      { id: 'c9-ando', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Ấn Độ', pronunciation: 'uhn doh', pronunciationSouth: 'uhng doh', meaning: 'India', example: 'Đồ ăn Ấn Độ rất ngon.', notes: 'Flag chart.', mastery: 'new' },
+      { id: 'c9-thailan', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Thái Lan', pronunciation: 'tie lahn', pronunciationSouth: 'tie lahng', meaning: 'Thailand', example: 'Tôi muốn đi Thái Lan.', notes: 'Flag chart.', mastery: 'new' },
+      { id: 'c9-philippin', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Phi líp pin', pronunciation: 'fee leep peen', pronunciationSouth: 'fee leep peen', meaning: 'Philippines', example: 'Cô ấy đến từ Phi líp pin.', notes: 'Handwritten in blue next to the chart.', mastery: 'new' },
+      { id: 'c9-namphi', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Nam Phi', pronunciation: 'nahm fee', pronunciationSouth: 'nahm fee', meaning: 'South Africa', example: 'Anh ấy là người Nam Phi.', notes: 'Board note: South Africa.', mastery: 'new' },
+      { id: 'c9-phap', lesson: 'Class 9', type: 'word', group: 'Countries', vn: 'Pháp', pronunciation: 'fahp (rising)', pronunciationSouth: 'fahp (rising)', meaning: 'France', example: 'Người Pháp nói tiếng Pháp.', notes: 'Board note: France.', mastery: 'new' },
+      { id: 'c9-anh', lesson: 'Class 9', type: 'word', group: 'Countries', vn: 'Anh', pronunciation: 'ahnh (mid, flat)', pronunciationSouth: 'ahnh (mid, flat)', meaning: 'England / UK (context: country)', example: 'Tôi đến từ nước Anh.', notes: 'Same spelling as anh (older brother/you).', mastery: 'new' },
+      { id: 'c9-duc', lesson: 'Class 9', type: 'word', group: 'Countries', vn: 'Đức', pronunciation: 'duhk (rising)', pronunciationSouth: 'duhk (rising)', meaning: 'Germany', example: 'Bia Đức rất ngon.', notes: 'Flag chart.', mastery: 'new' },
+      { id: 'c9-y', lesson: 'Class 9', type: 'word', group: 'Countries', vn: 'Ý', pronunciation: 'ee (rising)', pronunciationSouth: 'ee (rising)', meaning: 'Italy', example: 'Tôi thích đồ ăn Ý.', notes: 'Shortest country name in Vietnamese!', mastery: 'new' },
+      { id: 'c9-taybannha', lesson: 'Class 9', type: 'phrase', group: 'Countries', vn: 'Tây Ban Nha', pronunciation: 'tuhy bahn nyah', pronunciationSouth: 'tuhy bahng nyah', meaning: 'Spain', example: 'Bạn tôi ở Tây Ban Nha.', notes: 'Board note: Spain.', mastery: 'new' },
+      { id: 'c9-my', lesson: 'Class 9', type: 'word', group: 'Countries', vn: 'Mỹ', pronunciation: 'mee (creaky)', pronunciationSouth: 'mee (dipping-rising)', meaning: 'USA / America', example: 'Anh sống ở Mỹ.', notes: 'Bracketed with Úc on the board.', mastery: 'new' },
+      { id: 'c9-uc', lesson: 'Class 9', type: 'word', group: 'Countries', vn: 'Úc', pronunciation: 'ook (rising)', pronunciationSouth: 'ook (rising)', meaning: 'Australia', example: 'Chị là người Úc.', notes: 'Bracketed with Mỹ on the board.', mastery: 'new' },
+      // WHERE Grammar & Religion
+      { id: 'c9-song', lesson: 'Class 9', type: 'word', group: 'Where (đâu?)', vn: 'Sống', pronunciation: 'sohng (rising)', pronunciationSouth: 'shohng (rising)', meaning: 'to live', example: 'Bạn sống ở đâu?', notes: 'Fish mouth on ô + ng!', mastery: 'new' },
+      { id: 'c9-o', lesson: 'Class 9', type: 'word', group: 'Where (đâu?)', vn: 'Ở', pronunciation: 'uh (dipping)', pronunciationSouth: 'uh (dipping)', meaning: 'at / in / to stay', example: 'Tôi sống ở Mỹ.', notes: 'Combines with đâu → ở đâu (where at).', mastery: 'new' },
+      { id: 'c9-nha', lesson: 'Class 9', type: 'word', group: 'Where (đâu?)', vn: 'Nhà', pronunciation: 'nyah (falling)', pronunciationSouth: 'nyah (falling)', meaning: 'house / home', example: 'Nhà (của) bạn ở đâu?', notes: 'Nhà underlined in the board example.', mastery: 'new' },
+      { id: 'c9-dau-q', lesson: 'Class 9', type: 'sentence', group: 'Where (đâu?)', vn: 'Bạn đang đi đâu?', pronunciation: 'bahn dahng dee doh?', pronunciationSouth: 'bahng dahng dee doh?', meaning: 'Where are you going?', example: 'Chị ăn phở ở đâu?', notes: 'đi đâu (where to) vs. sống/ăn ở đâu (where at).', mastery: 'new' },
+      { id: 'c9-dao', lesson: 'Class 9', type: 'word', group: 'Religion', vn: 'Đạo', pronunciation: 'dow (low, short)', pronunciationSouth: 'dow (low, short)', meaning: 'religion / faith', example: 'Bạn theo đạo gì?', notes: 'Pair with theo (to follow).', mastery: 'new' },
+      { id: 'c9-theo', lesson: 'Class 9', type: 'word', group: 'Religion', vn: 'Theo', pronunciation: 'teh-oh (mid, flat)', pronunciationSouth: 'teh-oh (mid, flat)', meaning: 'to follow (a religion / someone)', example: 'Tôi theo đạo Tin Lành.', notes: 'Board note: follow = theo.', mastery: 'new' },
+      { id: 'c9-tinlanh', lesson: 'Class 9', type: 'phrase', group: 'Religion', vn: 'Tin Lành', pronunciation: 'teen lahnh', pronunciationSouth: 'teen lahnh', meaning: 'Protestant (Christianity)', example: 'Anh ấy theo đạo Tin Lành.', notes: 'Added on the right side of the board.', mastery: 'new' },
     ];
 
     // Built-in Dialogue Scenarios (Sequential Practice)
@@ -2296,8 +2416,31 @@
             note: 'Notice how polite "phục vụ" is (skip "bồi bàn").'
           }
         ]
-      }
+      },
+      {"id": "dlg-c9-nationality", "lesson": "Class 9", "title": "Bạn Là Người Nước Nào? (Countries & Origin)", "description": "Talking about where you are from and where you live now.", "steps": [{"partnerVn": "Chào anh! Anh là người nước nào?", "partnerPronNorth": "chow ahnh! ahnh lah nguh-uy nuh-uhk now?", "partnerPronSouth": "chow ahnh! ahnh lah nguh-uy nuh-uhk now?", "partnerEn": "Hi! What country are you from?", "userVn": "Chào em! Anh là người Mỹ.", "userPronNorth": "chow ehm! ahnh lah nguh-uy mee.", "userPronSouth": "chow ehm! ahnh lah nguh-uy mee (dipping-rising).", "userEn": "Hi! I am American.", "hint": "người + country name", "note": "Direct from Class 9."}, {"partnerVn": "Dạ, vậy anh sống ở đâu?", "partnerPronNorth": "zah, vuhy ahnh sohng uh doh?", "partnerPronSouth": "yah, yuhy ahnh shohng uh doh?", "partnerEn": "Oh, so where do you live?", "userVn": "Anh sống ở Mỹ. Còn em là người Việt Nam hả?", "userPronNorth": "ahnh sohng uh mee. gawn ehm lah nguh-uy vyet nahm hah?", "userPronSouth": "ahnh shohng uh mee. gawng ehm lah nguh-uy vyek nahm hah?", "userEn": "I live in the US. Are you Vietnamese?", "hint": "sống ở + country", "note": "Hả is a warm Southern confirmation tag."}, {"partnerVn": "Dạ đúng rồi, nhà em ở Sài Gòn.", "partnerPronNorth": "zah doong zoy, nyah ehm uh sie gawn.", "partnerPronSouth": "yah doong roy, nyah ehm uh shie gawng.", "partnerEn": "Yes, my home is in Saigon.", "userVn": "Vui quá! Em có thích đi Nhật Bản không?", "userPronNorth": "voo-ee gwah! ehm gaw teek dee nyuht bahn khohm?", "userPronSouth": "yoo-ee wah! ehm gaw teek dee nyuhk bahng khohm?", "userEn": "Awesome! Do you like going to Japan?", "hint": "Nhật Bản = Japan", "note": "Quá emphasizes vui (happy/great)."}]},
+      {"id": "dlg-c9-relationship", "lesson": "Class 9", "title": "Có Chồng Chưa? (Relationship Status)", "description": "Classic Vietnamese small talk using (đã) có ... chưa? and rồi / chưa.", "steps": [{"partnerVn": "Chị ơi, chị đã có chồng chưa?", "partnerPronNorth": "chee uhy, chee dah gaw chohm chuh-ah?", "partnerPronSouth": "chee uhy, chee dah gaw chohm chuh-ah?", "partnerEn": "Excuse me, are you married yet?", "userVn": "Dạ, em chưa có chồng. Còn chị?", "userPronNorth": "zah, ehm chuh-ah gaw chohm. gawn chee?", "userPronSouth": "yah, ehm chuh-ah gaw chohm. gawng chee?", "userEn": "No, not yet. How about you?", "hint": "chưa = not yet", "note": "Very common friendly question in Vietnam."}, {"partnerVn": "Chị có chồng rồi! Còn anh có bạn gái chưa?", "partnerPronNorth": "chee gaw chohm zoy! gawn ahnh gaw bahn gai chuh-ah?", "partnerPronSouth": "chee gaw chohm roy! gawng ahnh gaw bahng gai chuh-ah?", "userEn": "I already have one girlfriend.", "userVn": "Anh có một bạn gái rồi.", "userPronNorth": "ahnh gaw moht bahn gai zoy.", "userPronSouth": "ahnh gaw mohk bahng gai roy.", "hint": "rồi = already", "note": "Short and natural."}, {"partnerVn": "Bạn gái anh người Việt Nam hông?", "partnerPronNorth": "bahn gai ahnh nguh-uy vyet nahm hohm?", "partnerPronSouth": "bahng gai ahnh nguh-uy vyek nahm hohm?", "partnerEn": "Is your girlfriend Vietnamese?", "userVn": "Không, bạn gái anh người Úc.", "userPronNorth": "khohm, bahn gai ahnh nguh-uy ook.", "userPronSouth": "khohm, bahng gai ahnh nguh-uy ook.", "userEn": "No, my girlfriend is Australian.", "hint": "người Úc = Australian", "note": "Southern \"hông?\" = polite casual \"không?\"."}]},
+      {"id": "dlg-c9-where", "lesson": "Class 9", "title": "Bạn Đang Đi Đâu? (Where Questions)", "description": "Quick street chat comparing đi đâu and ở đâu.", "steps": [{"partnerVn": "Ê, bạn đang đi đâu vậy?", "partnerPronNorth": "eh, bahn dahng dee doh vuhy?", "partnerPronSouth": "eh, bahng dahng dee doh yuhy?", "partnerEn": "Hey, where are you going?", "userVn": "Mình đang đi quán cà phê.", "userPronNorth": "meenh dahng dee gwahn gah feh.", "userPronSouth": "meenh dahng dee wahng gah feh.", "userEn": "I am going to a coffee shop.", "hint": "quán cà phê = coffee shop", "note": "No \"ở\" after movement verb đi."}, {"partnerVn": "Nhà bạn ở đâu? Gần đây không?", "partnerPronNorth": "nyah bahn uh doh? guhn duhy khohm?", "partnerPronSouth": "nyah bahng uh doh? guhng duhy khohm?", "partnerEn": "Where is your house? Near here?", "userVn": "Nhà mình gần quán ăn đó.", "userPronNorth": "nyah meenh guhn gwahn ahn daw.", "userPronSouth": "nyah meenh guhng wahng ahng daw.", "userEn": "My house is near that eatery.", "hint": "quán ăn = eatery", "note": "Location uses ở đâu."}, {"partnerVn": "Chiều nay ăn phở ở đâu nha?", "partnerPronNorth": "chyehw nigh ahn fuh uh doh nyah?", "partnerPronSouth": "chyehw nigh ahng fuh uh doh nyah?", "partnerEn": "Where should we eat phở this afternoon?", "userVn": "Đi nhà hàng mới đi!", "userPronNorth": "dee nyah hahng muhy dee!", "userPronSouth": "dee nyah hahng muhy dee!", "userEn": "Let’s go to the new restaurant!", "hint": "nhà hàng = restaurant", "note": "Final \"đi!\" makes a friendly suggestion."}]},
+      {"id": "dlg-c9-work-it", "lesson": "Class 9", "title": "Nhân Viên IT & Marketing (Modern Jobs)", "description": "Talking about office jobs, consulting, and engineering.", "steps": [{"partnerVn": "Bạn làm nghề gì?", "partnerPronNorth": "bahn lahm ngeh zee?", "partnerPronSouth": "bahng lahm ngeh yee?", "partnerEn": "What do you do for work?", "userVn": "Mình là tư vấn viên kỹ thuật. Còn bạn?", "userPronNorth": "meenh lah tuh vuhn vyehn gee twuht. gawn bahn?", "userPronSouth": "meenh lah tuh yuhng dzyehng gee twuhk. gawng bahng?", "userEn": "I am a technical consultant. And you?", "hint": "tư vấn viên kỹ thuật", "note": "Class 8 + 9 combo."}, {"partnerVn": "Mình là nhân viên IT, vợ mình là nhân viên marketing.", "partnerPronNorth": "high gwah! vuh bahn lahm uh doh?", "partnerPronSouth": "meenh lah nyuhng dzyehng IT, yuh meenh lah nyuhng dzyehng marketing.", "partnerEn": "I am in IT, my wife is in marketing.", "userVn": "Hay quá! Vợ bạn làm ở đâu?", "userPronSouth": "high wah! yuh bahng lahm uh doh?", "userEn": "Nice! Where does your wife work?", "hint": "làm ở đâu?", "note": "Notice how natural \"làm ở đâu?\" is."}]},
+      {"id": "dlg-c9-religion", "lesson": "Class 9", "title": "Gia Đình & Tôn Giáo (Family & Faith)", "description": "Respectful chat about family, religion, and remembrance.", "steps": [{"partnerVn": "Gia đình anh có theo đạo không?", "partnerPronNorth": "zah deenh ahnh gaw teh-oh dow khohm?", "partnerPronSouth": "yah deenh ahnh gaw teh-oh dow khohm?", "partnerEn": "Does your family follow a religion?", "userVn": "Dạ có, gia đình anh theo đạo Tin Lành.", "userPronNorth": "zah gaw, zah deenh ahnh teh-oh dow teen lahnh.", "userPronSouth": "yah gaw, yah deenh ahnh teh-oh dow teen lahnh.", "userEn": "Yes, my family is Protestant.", "hint": "theo đạo Tin Lành", "note": "Class 9 religion terms."}, {"partnerVn": "Chú anh sống ở đâu vậy?", "partnerPronNorth": "choo ahnh sohng uh doh vuhy?", "partnerPronSouth": "choo ahnh shohng uh doh yuhy?", "partnerEn": "Where does your uncle live?", "userVn": "Chú sống ở Pháp. Vợ chú qua đời rồi.", "userPronNorth": "choo sohng uh fahp. vuh choo gwah duhy zoy.", "userPronSouth": "choo shohng uh fahp. yuh choo wah duhy roy.", "userEn": "He lives in France. His wife passed away.", "hint": "qua đời rồi (polite)", "note": "Always use qua đời instead of chết for people."}]},
+      {"id": "dlg-c9-cafe-meet", "lesson": "Class 9", "title": "Ở Quán Cà Phê (Coffee Shop Chat)", "description": "Ordering drinks with phục vụ at a casual café.", "steps": [{"partnerVn": "Chào anh! Quán cà phê hôm nay đông quá.", "partnerPronNorth": "chow ahnh! gwahn gah feh hohm nigh dohm gwah.", "partnerPronSouth": "chow ahnh! wahng gah feh hohm nigh dohm wah.", "partnerEn": "Hi! The coffee shop is busy today.", "userVn": "Dạ đúng rồi. Phục vụ ơi, cho một cà phê sữa đá.", "userPronNorth": "zah doong zoy. fook voo uhy, chaw moht gah feh suh-ah dah.", "userPronSouth": "yah doong roy. fook voo uhy, chaw mohk gah feh shuh-ah dah.", "userEn": "Yes. Server, one iced milk coffee please.", "hint": "phục vụ ơi", "note": "Use phục vụ (polite)."}, {"partnerVn": "Anh uống nóng hay đá?", "partnerPronNorth": "ahnh ooh-uhng nawng high dah?", "partnerPronSouth": "ahnh uohng nawng high dah?", "partnerEn": "Do you want it hot or iced?", "userVn": "Dạ, uống đá nha em.", "userPronNorth": "zah, ooh-uhng dah nyah ehm.", "userPronSouth": "yah, uohng dah nyah ehm.", "userEn": "Iced please.", "hint": "nha = friendly Southern ending", "note": "Natural Saigon tone."}]},
+      {"id": "dlg-c9-travel-asia", "lesson": "Class 9", "title": "Du Lịch Châu Á (Asia Travel Plans)", "description": "Comparing Thailand, Japan, Korea, and the Philippines.", "steps": [{"partnerVn": "Em thích đi Thái Lan hay Hàn Quốc?", "partnerPronNorth": "ehm teek dee tie lahn high hahn gwohk?", "partnerPronSouth": "ehm teek dee tie lahng high hahng wohk?", "partnerEn": "Do you prefer going to Thailand or South Korea?", "userVn": "Em thích Hàn Quốc. Còn anh?", "userPronNorth": "ehm teek hahn gwohk. gawn ahnh?", "userPronSouth": "ehm teek hahng wohk. gawng ahnh?", "userEn": "I like South Korea. And you?", "hint": "Hàn Quốc = South Korea", "note": "Country names from Class 9."}, {"partnerVn": "Anh muốn đi Nhật Bản với Phi líp pin.", "partnerPronNorth": "ahnh moo-uhn dee nyuht bahn vuhy fee leep peen.", "partnerPronSouth": "ahnh moo-uhng dee nyuhk bahng yuhy fee leep peen.", "partnerEn": "I want to go to Japan and the Philippines.", "userVn": "Đồ ăn Nhật Bản ngon lắm!", "userPronNorth": "doh ahn nyuht bahn ngawn lahm!", "userPronSouth": "doh ahng nyuhk bahng ngawng lahm!", "userEn": "Japanese food is delicious!", "hint": "ngon lắm = so delicious", "note": "Great travel compliment."}]},
+      {"id": "dlg-c9-europe", "lesson": "Class 9", "title": "Bạn Bè Ở Châu Âu (Friends in Europe)", "description": "Practice France, England, Germany, Italy, and Spain.", "steps": [{"partnerVn": "Bạn anh sống ở Đức hả?", "partnerPronNorth": "bahn ahnh sohng uh duhk hah?", "partnerPronSouth": "bahng ahnh shohng uh duhk hah?", "partnerEn": "Does your friend live in Germany?", "userVn": "Không, bạn anh sống ở Tây Ban Nha.", "userPronNorth": "khohm, bahn ahnh sohng uh tuhy bahn nyah.", "userPronSouth": "khohm, bahng ahnh shohng uh tuhy bahng nyah.", "userEn": "No, my friend lives in Spain.", "hint": "Tây Ban Nha = Spain", "note": "Class 9 flag chart."}, {"partnerVn": "Vậy chị gái anh ở Anh hay Ý?", "partnerPronNorth": "vuhy chee gai ahnh uh ahnh high ee?", "partnerPronSouth": "yuhy chee gai ahnh uh ahnh high ee?", "partnerEn": "Then is your older sister in England or Italy?", "userVn": "Chị ấy sống ở Ý.", "userPronNorth": "chee uhy sohng uh ee.", "userPronSouth": "chee uhy shohng uh ee.", "userEn": "She lives in Italy.", "hint": "Ý = Italy", "note": "Short and crisp."}]},
+      {"id": "dlg-c9-food-countries", "lesson": "Class 9", "title": "Đồ Ăn Các Nước (World Food Favorites)", "description": "Talking about Indian, Chinese, Italian, and Thai food.", "steps": [{"partnerVn": "Bạn thích đồ ăn Trung Quốc hay Ấn Độ?", "partnerPronNorth": "bahn teek doh ahn choong gwohk high uhn doh?", "partnerPronSouth": "bahng teek doh ahng troong wohk high uhng doh?", "partnerEn": "Do you like Chinese or Indian food?", "userVn": "Mình thích cả hai! Đặc biệt là Ấn Độ.", "userPronNorth": "meenh teek gah hi! dahk byet lah uhn doh.", "userPronSouth": "meenh teek gah hi! dahk byek lah uhng doh.", "userEn": "I like both! Especially Indian.", "hint": "Ấn Độ = India", "note": "Reuse country names with đồ ăn."}, {"partnerVn": "Tối nay mình ăn ở nhà hàng Ý không?", "partnerPronNorth": "toy nigh meenh ahn uh nyah hahng ee khohm?", "partnerPronSouth": "ok! muhy yuh dee?", "partnerEn": "Want to eat at an Italian restaurant tonight?", "userVn": "Ok! Mấy giờ đi?", "userPronNorth": "ok! muhy zuh dee?", "userEn": "Ok! What time are we going?", "hint": "mấy giờ = what time", "note": "Combines Class 7 time + Class 9 restaurant."}]},
+      {"id": "dlg-c9-south-africa", "lesson": "Class 9", "title": "Gặp Bạn Nam Phi (Meeting a Friend from South Africa)", "description": "Asking age, birth year, country, and job in one flow.", "steps": [{"partnerVn": "Chào bạn! Bạn là người Nam Phi đúng không?", "partnerPronNorth": "chow bahn! bahn lah nguh-uy nahm fee doong khohm?", "partnerPronSouth": "chow bahng! bahng lah nguh-uy nahm fee doong khohm?", "partnerEn": "Hi! You are from South Africa, right?", "userVn": "Đúng rồi! Mình sinh năm chín bảy.", "userPronNorth": "doong zoy! meenh seenh nahm cheen bye.", "userPronSouth": "doong roy! meenh sheenh nahm cheen bye.", "userEn": "Right! I was born in 97.", "hint": "sinh năm = born in year", "note": "Class 8 + 9 combo."}, {"partnerVn": "Bạn làm nghề gì ở đây?", "partnerPronNorth": "bahn lahm ngeh zee uh duhy?", "partnerPronSouth": "bahng lahm ngeh yee uh duhy?", "partnerEn": "What is your job here?", "userVn": "Mình là giáo viên tiếng Anh.", "userPronNorth": "meenh lah zow vyehn tyehng ahnh.", "userPronSouth": "meenh lah yow dzyehng tyehng ahnh.", "userEn": "I am an English teacher.", "hint": "giáo viên = teacher", "note": "Classic expat intro."}]},
+      {"id": "dlg-c8-hospital", "lesson": "Class 8", "title": "Bác Sỹ & Y Tá (At the Clinic)", "description": "Short conversation using doctor, nurse, and polite requests.", "steps": [{"partnerVn": "Chào anh, anh khỏe không?", "partnerPronNorth": "chow ahnh, ahnh khweh khohm?", "partnerPronSouth": "chow ahnh, ahnh khweh khohm?", "partnerEn": "Hello, how are you?", "userVn": "Dạ, em hơi mệt. Bác sỹ ở đâu ạ?", "userPronNorth": "zah, ehm huhy meht. bahk see uh doh ah?", "userPronSouth": "yah, ehm huhy mehk. bahk shee uh doh ah?", "userEn": "I am a bit tired. Where is the doctor?", "hint": "bác sỹ ở đâu?", "note": "Polite particle \"ạ\"."}, {"partnerVn": "Y tá sẽ giúp anh nha.", "partnerPronNorth": "ee tah seh zoop ahnh nyah.", "partnerPronSouth": "ee tah sheh yoop ahnh nyah.", "partnerEn": "The nurse will help you.", "userVn": "Cảm ơn nhiều ạ!", "userPronNorth": "gahm uhn nyehw ah!", "userPronSouth": "gahm uhng nyehw ah!", "userEn": "Thank you very much!", "hint": "cảm ơn nhiều", "note": "Natural clinic politeness."}]},
+      {"id": "dlg-c8-driver", "lesson": "Class 8", "title": "Nói Chuyện Với Bác Tài (Chatting with Your Driver)", "description": "Everyday Grab / taxi conversation in Saigon.", "steps": [{"partnerVn": "Chào bác tài! Mình đi quán nhậu nha.", "partnerPronNorth": "chow bahk tie! meenh dee gwahn nyoh nyah.", "partnerPronSouth": "chow bahk tie! meenh dee wahng nyoh nyah.", "partnerEn": "Hi driver! Let’s go to the quán nhậu.", "userVn": "Dạ, bao nhiêu tiền vậy bác tài?", "userPronNorth": "zah, bow nyehw tyehn vuhy bahk tie?", "userPronSouth": "yah, bow nyehw tyehng yuhy bahk tie?", "userEn": "How much is it, driver?", "hint": "bao nhiêu tiền?", "note": "Bác tài is warm and respectful."}, {"partnerVn": "Năm mươi nghìn nha em.", "partnerPronNorth": "nahm muh-uy ngeehn nyah ehm.", "partnerPronSouth": "nahm muh-uy ngeehn nyah ehm.", "partnerEn": "Fifty thousand dong.", "userVn": "Dạ, cảm ơn bác tài!", "userPronNorth": "zah, gahm uhn bahk tie!", "userPronSouth": "yah, gahm uhng bahk tie!", "userEn": "Thank you, driver!", "hint": "50,000đ = năm mươi nghìn", "note": "In South, nghìn is often called ngàn."}]},
+      {"id": "dlg-c8-parents-retired", "lesson": "Class 8", "title": "Ba Mẹ Nghỉ Hưu (Talking About Parents)", "description": "Sharing about your family and parents’ retirement.", "steps": [{"partnerVn": "Ba mẹ bạn còn đi làm không?", "partnerPronNorth": "bah meh bahn gawn dee lahm khohm?", "partnerPronSouth": "bah meh bahng gawng dee lahm khohm?", "partnerEn": "Do your parents still work?", "userVn": "Không, ba mẹ của mình đã nghỉ hưu rồi.", "userPronNorth": "khohm, bah meh gwah meenh dah ngee huu zoy.", "userPronSouth": "khohm, bah meh wah meenh dah ngee huu roy.", "userEn": "No, my parents are already retired.", "hint": "đã nghỉ hưu rồi", "note": "Exact sentence pattern from Class 8."}, {"partnerVn": "Còn bạn có bao nhiêu anh chị em?", "partnerPronNorth": "gawn bahn gaw bow nyehw ahnh chee ehm?", "partnerPronSouth": "gawng bahng gaw bow nyehw ahnh chee ehm?", "partnerEn": "And how many siblings do you have?", "userVn": "Mình có một anh trai và một em gái.", "userPronNorth": "meenh gaw moht ahnh chai vah moht ehm gai.", "userPronSouth": "meenh gaw mohk ahnh trai vah mohk ehm gai.", "userEn": "I have one older brother and one younger sister.", "hint": "anh trai · em gái", "note": "Class 8 family vocab."}]},
+      {"id": "dlg-c8-student-types", "lesson": "Class 8", "title": "Học Sinh, Sinh Viên Hay Học Viên?", "description": "Practicing the three student words in context.", "steps": [{"partnerVn": "Em trai bạn là học sinh hả?", "partnerPronNorth": "ehm chai bahn lah hawk seenh hah?", "partnerPronSouth": "ehm trai bahng lah hawk sheenh hah?", "partnerEn": "Is your younger brother a K–12 student?", "userVn": "Không, nó là sinh viên rồi.", "userPronNorth": "khohm, naw lah seenh vyehn zoy.", "userPronSouth": "khohm, naw lah sheenh dzyehng roy.", "userEn": "No, he is already a university student.", "hint": "sinh viên = uni student", "note": "Step up from học sinh → sinh viên."}, {"partnerVn": "Còn bạn đang học tiếng Việt hả?", "partnerPronNorth": "gawn bahn dahng hawk tyehng vyet hah?", "partnerPronSouth": "gawng bahng dahng hawk tyehng vyek hah?", "partnerEn": "And you are learning Vietnamese?", "userVn": "Đúng rồi, mình là học viên!", "userPronNorth": "doong zoy, meenh lah hawk vyehn!", "userPronSouth": "doong roy, meenh lah hawk dzyehng!", "userEn": "Yes, I am a course learner!", "hint": "học viên = adult learner", "note": "Exact distinction from the board."}]},
+      {"id": "dlg-c8-chef-manager", "lesson": "Class 8", "title": "Trong Nhà Hàng (Inside the Restaurant)", "description": "Chef, manager, security guard, and janitor roles.", "steps": [{"partnerVn": "Ai là quản lý ở nhà hàng này?", "partnerPronNorth": "ai lah gwahn lee uh nyah hahng nigh?", "partnerPronSouth": "ai lah wahng lee uh nyah hahng nigh?", "partnerEn": "Who is the manager at this restaurant?", "userVn": "Chị ấy là quản lý, còn anh kia là đầu bếp.", "userPronNorth": "chee uhy lah gwahn lee, gawn ahnh gee-ah lah doh behp.", "userPronSouth": "chee uhy lah wahng lee, gawng ahnh gee-ah lah doh behp.", "userEn": "She is the manager, and that guy is the chef.", "hint": "quản lý · đầu bếp", "note": "Class 8 jobs in action."}, {"partnerVn": "Bảo vệ đứng ở đâu?", "partnerPronNorth": "bow veh duhng uh doh?", "partnerPronSouth": "bow yeh duhng uh doh?", "partnerEn": "Where is the security guard standing?", "userVn": "Ở bên ngoài cửa!", "userPronNorth": "uh behn ngwai guh-ah!", "userPronSouth": "uh behng ngwai guh-ah!", "userEn": "Outside the door!", "hint": "bảo vệ = security", "note": "Great everyday word."}]},
+      {"id": "dlg-c7-coffee-time", "lesson": "Class 7", "title": "Hẹn Giờ Đi Cà Phê (Making Plans & Time)", "description": "Suggesting a meetup time and confirming.", "steps": [{"partnerVn": "Chiều nay mấy giờ mình đi uống cà phê?", "partnerPronNorth": "chyehw nigh muhy zuh meenh dee ooh-uhng gah feh?", "partnerPronSouth": "chyehw nigh muhy yuh meenh dee uohng gah feh?", "partnerEn": "What time are we getting coffee this afternoon?", "userVn": "Ba giờ nha bạn!", "userPronNorth": "bah zuh nyah bahn!", "userPronSouth": "bah yuh nyah bahng!", "userEn": "At 3 o’clock!", "hint": "ba giờ = 3:00", "note": "Quick time check."}, {"partnerVn": "Được rồi, hẹn gặp ở quán cà phê cũ nha.", "partnerPronNorth": "duh-uhk zoy, hehn gahp uh gwahn gah feh goo nyah.", "partnerPronSouth": "duh-uhk roy, hehng gahp uh wahng gah feh goo nyah.", "partnerEn": "Sounds good, see you at the usual café.", "userVn": "Ok, gặp bạn lúc ba giờ!", "userPronNorth": "ok, gahp bahn look bah zuh!", "userPronSouth": "ok, gahp bahng look bah yuh!", "userEn": "Ok, see you at three!", "hint": "lúc + time", "note": "Very common Saigon phrasing."}]},
+      {"id": "dlg-c6-directions", "lesson": "Class 6", "title": "Hỏi Đường Nhanh (Quick Directions)", "description": "Asking where the market is and turning left/right.", "steps": [{"partnerVn": "Xin lỗi, chợ ở đâu ạ?", "partnerPronNorth": "seen loy, chuh uh doh ah?", "partnerPronSouth": "sheen loy, chuh uh doh ah?", "partnerEn": "Excuse me, where is the market?", "userVn": "Đi thẳng rồi rẽ phải.", "userPronNorth": "dee tahng zoy zeh figh.", "userPronSouth": "dee tahng roy reh figh.", "userEn": "Go straight then turn right.", "hint": "đi thẳng · rẽ phải", "note": "In the South, \"quẹo phải\" is also super common!"}, {"partnerVn": "Xa không anh?", "partnerPronNorth": "sah khohm ahnh?", "partnerPronSouth": "shah khohm ahnh?", "partnerEn": "Is it far?", "userVn": "Không xa, gần lắm.", "userPronNorth": "khohm sah, guhn lahm.", "userPronSouth": "khohm shah, guhng lahm.", "userEn": "Not far, very close.", "hint": "gần lắm = very close", "note": "Handy daily reply."}]},
+      {"id": "dlg-c5-cats", "lesson": "Class 5", "title": "Kể Về Con Mèo (Talking About Cats)", "description": "Simple chat using bao nhiêu, con mèo, and cute adjectives.", "steps": [{"partnerVn": "Bạn có bao nhiêu con mèo?", "partnerPronNorth": "bahn gaw bow nyehw gawn meh-oh?", "partnerPronSouth": "bahng gaw bow nyehw gawng meh-oh?", "partnerEn": "How many cats do you have?", "userVn": "Mình có hai con mèo!", "userPronNorth": "meenh gaw hi gawn meh-oh!", "userPronSouth": "meenh gaw hi gawng meh-oh!", "userEn": "I have two cats!", "hint": "hai con mèo", "note": "Class 8 + 5 combo."}, {"partnerVn": "Dễ thương quá! Tụi nó thích ăn cá không?", "partnerPronNorth": "zeh tuh-uhng gwah! too-ee naw teek ahn gah khohm?", "partnerPronSouth": "yeh tuh-uhng wah! too-ee naw teek ahng gah khohm?", "userEn": "Yes, they love eating fish!", "userVn": "Có, tụi nó thích ăn cá lắm!", "userPronNorth": "gaw, too-ee naw teek ahn gah lahm!", "userPronSouth": "gaw, too-ee naw teek ahng gah lahm!", "hint": "ăn cá = eat fish", "note": "Class 1 \"cá\" meets Southern \"tụi nó\"."}]},
+      {"id": "dlg-c4-shopping", "lesson": "Class 4", "title": "Mua Quà Sinh Nhật (Buying a Gift)", "description": "Asking price and choosing a gift.", "steps": [{"partnerVn": "Em tìm gì vậy?", "partnerPronNorth": "ehm teem zee vuhy?", "partnerPronSouth": "ehm teem yee yuhy?", "partnerEn": "What are you looking for?", "userVn": "Dạ, em tìm quà sinh nhật cho bạn gái.", "userPronNorth": "zah, ehm teem gwah seenh nyuht chaw bahn gai.", "userPronSouth": "yah, ehm teem wah sheenh nyuhk chaw bahng gai.", "userEn": "I am looking for a birthday gift for my girlfriend.", "hint": "quà sinh nhật", "note": "South qu = w, -t = -c."}, {"partnerVn": "Cái này đẹp lắm, giá hai trăm nghìn.", "partnerPronNorth": "gai nigh dehp lahm, zah hi chahm ngeehn.", "partnerPronSouth": "gai nigh dehp lahm, yah hi trahm ngeehn.", "partnerEn": "This one is very pretty, 200,000 dong.", "userVn": "Được rồi, em mua cái này!", "userPronNorth": "duh-uhk zoy, ehm moo-ah gai nigh!", "userPronSouth": "duh-uhk roy, ehm moo-ah gai nigh!", "userEn": "Okay, I will buy this one!", "hint": "mua cái này", "note": "Short shopping win."}]},
+      {"id": "dlg-c3-fruit-wine", "lesson": "Class 8", "title": "Thử Rượu Trái Cây (Trying Fruit Wine)", "description": "Ordering apricot, plum, and mulberry wine at quán nhậu.", "steps": [{"partnerVn": "Hôm nay bạn muốn thử rượu mơ hay rượu mận?", "partnerPronNorth": "hohm nigh bahn moo-uhn tuh zuh-oo muh high zuh-oo muhn?", "partnerPronSouth": "hohm nigh bahng moo-uhng tuh ruh-oo muh high ruh-oo muhng?", "partnerEn": "Today do you want to try apricot wine or plum wine?", "userVn": "Mình muốn thử rượu dâu tằm!", "userPronNorth": "meenh moo-uhn tuh zuh-oo zoh tahm!", "userPronSouth": "meenh moo-uhng tuh ruh-oo yoh tahm!", "userEn": "I want to try mulberry wine!", "hint": "rượu dâu tằm", "note": "All three Class 8 fruit wines."}, {"partnerVn": "Ngon lắm đó! Uống bia không?", "partnerPronNorth": "ngawn lahm daw! ooh-uhng bee-ah khohm?", "partnerPronSouth": "ngawng lahm daw! uohng bee-ah khohm?", "partnerEn": "That one is delicious! Want beer?", "userVn": "Không, hôm nay mình đã không uống bia.", "userPronNorth": "khohm, hohm nigh meenh dah khohm ooh-uhng bee-ah.", "userPronSouth": "khohm, hohm nigh meenh dah khohm uohng bee-ah.", "userEn": "No, today I did not drink beer.", "hint": "đã không + uống", "note": "Past negative from Class 8."}]},
+      {"id": "dlg-c9-sales", "lesson": "Class 9", "title": "Gặp Nhân Viên Bán Hàng (At the Store)", "description": "Quick polite chat with a sales assistant.", "steps": [{"partnerVn": "Chào anh! Em là nhân viên bán hàng. Anh cần gì ạ?", "partnerPronNorth": "chow ahnh! ehm lah nyuhn vyehn bahn hahng. ahnh guhn zee ah?", "partnerPronSouth": "chow ahnh! ehm lah nyuhng dzyehng bahng hahng. ahnh guhng yee ah?", "partnerEn": "Hello! I am the sales assistant. What do you need?", "userVn": "Anh muốn mua một cái áo màu đen.", "userPronNorth": "ahnh moo-uhn moo-ah moht gai ow mow dehn.", "userPronSouth": "ahnh moo-uhng moo-ah mohk gai ow mow dehn.", "userEn": "I want to buy a black shirt.", "hint": "mua một cái áo", "note": "Combines Class 8 job + shopping."}, {"partnerVn": "Dạ có! Anh thử nha.", "partnerPronNorth": "zah gaw! ahnh tuh nyah.", "partnerPronSouth": "yah gaw! ahnh tuh nyah.", "partnerEn": "Yes we have it! Please try it on.", "userVn": "Cảm ơn em nhiều!", "userPronNorth": "gahm uhn ehm nyehw!", "userPronSouth": "gahm uhng ehm nyehw!", "userEn": "Thank you very much!", "hint": "cảm ơn em", "note": "Short, warm store interaction."}]}
     ];
+
+    const SENTENCE_PRACTICE_DECK = [{"id": "s01", "lesson": "Class 9", "topic": "Nationality", "vn": "Bạn là người nước nào?", "pronNorth": "bahn lah nguh-uy nuh-uhk now?", "pronSouth": "bahng lah nguh-uy nuh-uhk now?", "en": "What country are you from?"}, {"id": "s02", "lesson": "Class 9", "topic": "Nationality", "vn": "Tôi là người Mỹ.", "pronNorth": "toy lah nguh-uy mee.", "pronSouth": "toy lah nguh-uy mee.", "en": "I am American."}, {"id": "s03", "lesson": "Class 9", "topic": "Nationality", "vn": "Chị ấy là người Úc.", "pronNorth": "chee uhy lah nguh-uy ook.", "pronSouth": "chee uhy lah nguh-uy ook.", "en": "She is Australian."}, {"id": "s04", "lesson": "Class 9", "topic": "Nationality", "vn": "Anh có bạn gái người Việt Nam không?", "pronNorth": "ahnh gaw bahn gai nguh-uy vyet nahm khohm?", "pronSouth": "ahnh gaw bahng gai nguh-uy vyek nahm khohm?", "en": "Do you have a Vietnamese girlfriend?"}, {"id": "s05", "lesson": "Class 9", "topic": "Countries", "vn": "Tôi thích đồ ăn Nhật Bản.", "pronNorth": "toy teek doh ahn nyuht bahn.", "pronSouth": "toy teek doh ahng nyuhk bahng.", "en": "I like Japanese food."}, {"id": "s06", "lesson": "Class 9", "topic": "Countries", "vn": "Bạn muốn đi Hàn Quốc không?", "pronNorth": "bahn moo-uhn dee hahn gwohk khohm?", "pronSouth": "bahng moo-uhng dee hahng wohk khohm?", "en": "Do you want to go to South Korea?"}, {"id": "s07", "lesson": "Class 9", "topic": "Countries", "vn": "Anh trai tôi sống ở Trung Quốc.", "pronNorth": "ahnh chai toy sohng uh choong gwohk.", "pronSouth": "ahnh trai toy shohng uh troong wohk.", "en": "My older brother lives in China."}, {"id": "s08", "lesson": "Class 9", "topic": "Countries", "vn": "Đồ ăn Ấn Độ rất ngon.", "pronNorth": "doh ahn uhn doh zuht ngawn.", "pronSouth": "doh ahng uhng doh ruhk ngawng.", "en": "Indian food is very delicious."}, {"id": "s09", "lesson": "Class 9", "topic": "Countries", "vn": "Tháng sau tôi đi Thái Lan.", "pronNorth": "tahng sow toy dee tie lahn.", "pronSouth": "tahng show toy dee tie lahng.", "en": "Next month I am going to Thailand."}, {"id": "s10", "lesson": "Class 9", "topic": "Countries", "vn": "Bạn tôi đến từ Phi líp pin.", "pronNorth": "bahn toy dehn tuh fee leep peen.", "pronSouth": "bahng toy dehng tuh fee leep peen.", "en": "My friend comes from the Philippines."}, {"id": "s11", "lesson": "Class 9", "topic": "Countries", "vn": "Anh ấy là người Nam Phi.", "pronNorth": "ahnh uhy lah nguh-uy nahm fee.", "pronSouth": "ahnh uhy lah nguh-uy nahm fee.", "en": "He is South African."}, {"id": "s12", "lesson": "Class 9", "topic": "Countries", "vn": "Chú tôi sống ở Pháp.", "pronNorth": "choo toy sohng uh fahp.", "pronSouth": "choo toy shohng uh fahp.", "en": "My uncle lives in France."}, {"id": "s13", "lesson": "Class 9", "topic": "Countries", "vn": "Bia Đức rất nổi tiếng.", "pronNorth": "bee-ah duhk zuht noy tyehng.", "pronSouth": "bee-ah duhk ruhk noy tyehng.", "en": "German beer is very famous."}, {"id": "s14", "lesson": "Class 9", "topic": "Countries", "vn": "Tôi thích đi Ý và Tây Ban Nha.", "pronNorth": "toy teek dee ee vah tuhy bahn nyah.", "pronSouth": "toy teek dee ee vah tuhy bahng nyah.", "en": "I like going to Italy and Spain."}, {"id": "s15", "lesson": "Class 9", "topic": "Countries", "vn": "Cô ấy đang làm việc ở Anh.", "pronNorth": "goh uhy dahng lahm vyek uh ahnh.", "pronSouth": "goh uhy dahng lahm vyek uh ahnh.", "en": "She is working in England."}, {"id": "s16", "lesson": "Class 9", "topic": "Where", "vn": "Bạn sống ở đâu?", "pronNorth": "bahn sohng uh doh?", "pronSouth": "bahng shohng uh doh?", "en": "Where do you live?"}, {"id": "s17", "lesson": "Class 9", "topic": "Where", "vn": "Nhà của bạn ở đâu?", "pronNorth": "nyah gwah bahn uh doh?", "pronSouth": "nyah wah bahng uh doh?", "en": "Where is your house?"}, {"id": "s18", "lesson": "Class 9", "topic": "Where", "vn": "Bạn đang đi đâu?", "pronNorth": "bahn dahng dee doh?", "pronSouth": "bahng dahng dee doh?", "en": "Where are you going?"}, {"id": "s19", "lesson": "Class 9", "topic": "Where", "vn": "Chị ăn phở ở đâu?", "pronNorth": "chee ahn fuh uh doh?", "pronSouth": "chee ahng fuh uh doh?", "en": "Where do you eat phở?"}, {"id": "s20", "lesson": "Class 9", "topic": "Relationship", "vn": "Bạn đã có bạn trai chưa?", "pronNorth": "bahn dah gaw bahn chai chuh-ah?", "pronSouth": "bahng dah gaw bahng trai chuh-ah?", "en": "Do you have a boyfriend yet?"}, {"id": "s21", "lesson": "Class 9", "topic": "Relationship", "vn": "Tôi chưa có bạn trai.", "pronNorth": "toy chuh-ah gaw bahn chai.", "pronSouth": "toy chuh-ah gaw bahng trai.", "en": "I do not have a boyfriend yet."}, {"id": "s22", "lesson": "Class 9", "topic": "Relationship", "vn": "Con có chồng rồi.", "pronNorth": "gawn gaw chohm zoy.", "pronSouth": "gawng gaw chohm roy.", "en": "I already have a husband."}, {"id": "s23", "lesson": "Class 9", "topic": "Relationship", "vn": "Vợ chú qua đời rồi.", "pronNorth": "vuh choo gwah duhy zoy.", "pronSouth": "yuh choo wah duhy roy.", "en": "Uncle’s wife has passed away."}, {"id": "s24", "lesson": "Class 9", "topic": "Relationship", "vn": "Gia đình bạn ở đâu?", "pronNorth": "zah deenh bahn uh doh?", "pronSouth": "yah deenh bahng uh doh?", "en": "Where is your family?"}, {"id": "s25", "lesson": "Class 9", "topic": "Places", "vn": "Tôi làm phục vụ ở nhà hàng.", "pronNorth": "toy lahm fook voo uh nyah hahng.", "pronSouth": "toy lahm fook voo uh nyah hahng.", "en": "I work as a server at a restaurant."}, {"id": "s26", "lesson": "Class 9", "topic": "Places", "vn": "Mình gặp ở quán cà phê nha!", "pronNorth": "meenh gahp uh gwahn gah feh nyah!", "pronSouth": "meenh gahp uh wahng gah feh nyah!", "en": "Let’s meet at the coffee shop!"}, {"id": "s27", "lesson": "Class 9", "topic": "Places", "vn": "Quán ăn này rẻ và ngon.", "pronNorth": "gwahn ahn nigh zeh vah ngawn.", "pronSouth": "wahng ahng nigh reh vah ngawng.", "en": "This eatery is cheap and delicious."}, {"id": "s28", "lesson": "Class 9", "topic": "Jobs", "vn": "Anh ấy là nhân viên IT.", "pronNorth": "ahnh uhy lah nyuhn vyehn IT.", "pronSouth": "ahnh uhy lah nyuhng dzyehng IT.", "en": "He is an IT employee."}, {"id": "s29", "lesson": "Class 9", "topic": "Jobs", "vn": "Chị gái tôi là nhân viên marketing.", "pronNorth": "chee gai toy lah nyuhn vyehn marketing.", "pronSouth": "chee gai toy lah nyuhng dzyehng marketing.", "en": "My older sister is in marketing."}, {"id": "s30", "lesson": "Class 9", "topic": "Religion", "vn": "Gia đình tôi theo đạo Tin Lành.", "pronNorth": "zah deenh toy teh-oh dow teen lahnh.", "pronSouth": "yah deenh toy teh-oh dow teen lahnh.", "en": "My family is Protestant."}, {"id": "s31", "lesson": "Class 8", "topic": "Self-Intro", "vn": "Bạn sinh năm bao nhiêu?", "pronNorth": "bahn seenh nahm bow nyehw?", "pronSouth": "bahng sheenh nahm bow nyehw?", "en": "What year were you born?"}, {"id": "s32", "lesson": "Class 8", "topic": "Self-Intro", "vn": "Anh sinh năm chín bảy.", "pronNorth": "ahnh seenh nahm cheen bye.", "pronSouth": "ahnh sheenh nahm cheen bye.", "en": "I was born in 97."}, {"id": "s33", "lesson": "Class 8", "topic": "Self-Intro", "vn": "Bạn làm nghề gì?", "pronNorth": "bahn lahm ngeh zee?", "pronSouth": "bahng lahm ngeh yee?", "en": "What is your job?"}, {"id": "s34", "lesson": "Class 8", "topic": "Jobs", "vn": "Tôi là tư vấn viên kỹ thuật.", "pronNorth": "toy lah tuh vuhn vyehn gee twuht.", "pronSouth": "toy lah tuh yuhng dzyehng gee twuhk.", "en": "I am a technical consultant."}, {"id": "s35", "lesson": "Class 8", "topic": "Jobs", "vn": "Em là kỹ sư ở đây.", "pronNorth": "ehm lah gee suh uh duhy.", "pronSouth": "ehm lah gee shuh uh duhy.", "en": "I am an engineer here."}, {"id": "s36", "lesson": "Class 8", "topic": "Jobs", "vn": "Ba mẹ của tôi đã nghỉ hưu.", "pronNorth": "bah meh gwah toy dah ngee huu.", "pronSouth": "bah meh wah toy dah ngee huu.", "en": "My parents are retired."}, {"id": "s37", "lesson": "Class 8", "topic": "Jobs", "vn": "Bác sỹ và y tá rất tốt.", "pronNorth": "bahk see vah ee tah zuht toht.", "pronSouth": "bahk shee vah ee tah ruhk tohk.", "en": "The doctor and nurse are very kind."}, {"id": "s38", "lesson": "Class 8", "topic": "Jobs", "vn": "Cảm ơn bác tài nhiều nha!", "pronNorth": "gahm uhn bahk tie nyehw nyah!", "pronSouth": "gahm uhng bahk tie nyehw nyah!", "en": "Thanks a lot, driver!"}, {"id": "s39", "lesson": "Class 8", "topic": "Jobs", "vn": "Em là nhân viên bán hàng.", "pronNorth": "ehm lah nyuhn vyehn bahn hahng.", "pronSouth": "ehm lah nyuhng dzyehng bahng hahng.", "en": "I am a sales assistant."}, {"id": "s40", "lesson": "Class 8", "topic": "Quán Nhậu", "vn": "Tối nay đi quán nhậu không?", "pronNorth": "toy nigh dee gwahn nyoh khohm?", "pronSouth": "toy nigh dee wahng nyoh khohm?", "en": "Want to go to a quán nhậu tonight?"}, {"id": "s41", "lesson": "Class 8", "topic": "Quán Nhậu", "vn": "Cho mình một ly rượu mơ.", "pronNorth": "chaw meenh moht lee zuh-oo muh.", "pronSouth": "chaw meenh mohk lee ruh-oo muh.", "en": "Give me a glass of apricot wine."}, {"id": "s42", "lesson": "Class 8", "topic": "Quán Nhậu", "vn": "Tôi đã không uống bia.", "pronNorth": "toy dah khohm ooh-uhng bee-ah.", "pronSouth": "toy dah khohm uohng bee-ah.", "en": "I did not drink beer."}, {"id": "s43", "lesson": "Class 7", "topic": "Everyday", "vn": "Cuối tuần này bạn làm gì?", "pronNorth": "gway twuhn nigh bahn lahm zee?", "pronSouth": "gway twuhng nigh bahng lahm yee?", "en": "What are you doing this weekend?"}, {"id": "s44", "lesson": "Class 7", "topic": "Everyday", "vn": "Mình thích đi chơi với bạn.", "pronNorth": "meenh teek dee chuhy vuhy bahn.", "pronSouth": "meenh teek dee chuhy yuhy bahng.", "en": "I like hanging out with friends."}, {"id": "s45", "lesson": "Class 7", "topic": "Time", "vn": "Bây giờ là mấy giờ rồi?", "pronNorth": "buhy zuh lah muhy zuh zoy?", "pronSouth": "buhy yuh lah muhy yuh roy?", "en": "What time is it now?"}, {"id": "s46", "lesson": "Class 7", "topic": "Time", "vn": "Bây giờ là chín giờ tối.", "pronNorth": "buhy zuh lah cheen zuh toy.", "pronSouth": "buhy yuh lah cheen yuh toy.", "en": "It is 9 PM now."}, {"id": "s47", "lesson": "Class 7", "topic": "Everyday", "vn": "Hôm nay anh rất vui.", "pronNorth": "hohm nigh ahnh zuht voo-ee.", "pronSouth": "hohm nigh ahnh ruhk yoo-ee.", "en": "Today I am very happy."}, {"id": "s48", "lesson": "Class 6", "topic": "Questions", "vn": "Cái này là cái gì?", "pronNorth": "gai nigh lah gai zee?", "pronSouth": "gai nigh lah gai yee?", "en": "What is this?"}, {"id": "s49", "lesson": "Class 6", "topic": "Questions", "vn": "Tại sao bạn thích Việt Nam?", "pronNorth": "tie sow bahn teek vyet nahm?", "pronSouth": "tie show bahng teek vyek nahm?", "en": "Why do you like Vietnam?"}, {"id": "s50", "lesson": "Class 6", "topic": "Directions", "vn": "Đi thẳng rồi rẽ phải.", "pronNorth": "dee tahng zoy zeh figh.", "pronSouth": "dee tahng roy reh figh.", "en": "Go straight then turn right."}, {"id": "s51", "lesson": "Class 6", "topic": "Questions", "vn": "Mấy giờ bạn về nhà?", "pronNorth": "muhy zuh bahn veh nyah?", "pronSouth": "muhy yuh bahng yeh nyah?", "en": "What time are you going home?"}, {"id": "s52", "lesson": "Class 5", "topic": "Verbs", "vn": "Tôi đang học tiếng Việt.", "pronNorth": "toy dahng hawk tyehng vyet.", "pronSouth": "toy dahng hawk tyehng vyek.", "en": "I am studying Vietnamese."}, {"id": "s53", "lesson": "Class 5", "topic": "Verbs", "vn": "Em muốn uống nước.", "pronNorth": "ehm moo-uhn ooh-uhng nuh-uhk.", "pronSouth": "ehm moo-uhng uohng nuh-uhk.", "en": "I want to drink water."}, {"id": "s54", "lesson": "Class 5", "topic": "Pets", "vn": "Bạn có bao nhiêu con mèo?", "pronNorth": "bahn gaw bow nyehw gawn meh-oh?", "pronSouth": "bahng gaw bow nyehw gawng meh-oh?", "en": "How many cats do you have?"}, {"id": "s55", "lesson": "Class 5", "topic": "Pets", "vn": "Tôi có hai con mèo.", "pronNorth": "toy gaw hi gawn meh-oh.", "pronSouth": "toy gaw hi gawng meh-oh.", "en": "I have two cats."}, {"id": "s56", "lesson": "Class 5", "topic": "Greetings", "vn": "Chúc sinh nhật vui vẻ!", "pronNorth": "chook seenh nyuht voo-ee veh!", "pronSouth": "chook sheenh nyuhk voo-ee veh!", "en": "Happy birthday!"}, {"id": "s57", "lesson": "Class 5", "topic": "Greetings", "vn": "Chúc anh một ngày vui vẻ!", "pronNorth": "chook ahnh moht ngigh voo-ee veh!", "pronSouth": "chook ahnh mohk ngigh voo-ee veh!", "en": "Wishing you a happy day!"}, {"id": "s58", "lesson": "Class 4", "topic": "Shopping", "vn": "Cái này bao nhiêu tiền?", "pronNorth": "gai nigh bow nyehw tyehn?", "pronSouth": "gai nigh bow nyehw tyehng?", "en": "How much is this?"}, {"id": "s59", "lesson": "Class 4", "topic": "Shopping", "vn": "Bớt chút xíu nha!", "pronNorth": "buht choot see-oo nyah!", "pronSouth": "buhk chook see-oo nyah!", "en": "A little discount please!"}, {"id": "s60", "lesson": "Class 4", "topic": "Shopping", "vn": "Cảm ơn nhiều, tôi mua cái này.", "pronNorth": "gahm uhn nyehw, toy moo-ah gai nigh.", "pronSouth": "gahm uhng nyehw, toy moo-ah gai nigh.", "en": "Thanks a lot, I will buy this one."}, {"id": "s61", "lesson": "Class 3", "topic": "Age", "vn": "Bạn bao nhiêu tuổi?", "pronNorth": "bahn bow nyehw too-oy?", "pronSouth": "bahng bow nyehw too-oy?", "en": "How old are you?"}, {"id": "s62", "lesson": "Class 3", "topic": "Age", "vn": "Tôi hai mươi chín tuổi.", "pronNorth": "toy hi muh-uy cheen too-oy.", "pronSouth": "toy hi muh-uy cheen too-oy.", "en": "I am twenty-nine years old."}, {"id": "s63", "lesson": "Class 3", "topic": "Numbers", "vn": "Tổng cộng là sáu mươi nghìn.", "pronNorth": "tohm gohng lah sow muh-uy ngeehn.", "pronSouth": "tohm gohng lah show muh-uy ngeehn.", "en": "The total is 60,000 dong."}, {"id": "s64", "lesson": "Class 2", "topic": "Tenses", "vn": "Tôi đã ăn bánh mì rồi.", "pronNorth": "toy dah ahn bahnh mee zoy.", "pronSouth": "toy dah ahng bahnh mee roy.", "en": "I already ate bánh mì."}, {"id": "s65", "lesson": "Class 2", "topic": "Tenses", "vn": "Tôi sẽ đi ngủ sớm.", "pronNorth": "toy seh dee ngoo suhm.", "pronSouth": "toy sheh dee ngoo shuhm.", "en": "I will go to sleep early."}, {"id": "s66", "lesson": "Class 2", "topic": "Food", "vn": "Cho tôi một ổ bánh mì nha.", "pronNorth": "chaw toy moht oh bahnh mee nyah.", "pronSouth": "chaw toy mohk oh bahnh mee nyah.", "en": "Give me one bánh mì please."}, {"id": "s67", "lesson": "Class 1", "topic": "Basics", "vn": "Rất vui được gặp bạn.", "pronNorth": "zuht voo-ee duh-uhk gahp bahn.", "pronSouth": "ruhk yoo-ee duh-uhk gahp bahng.", "en": "Nice to meet you."}, {"id": "s68", "lesson": "Class 1", "topic": "Basics", "vn": "Xin lỗi, tôi chưa hiểu.", "pronNorth": "seen loy, toy chuh-ah hyehw.", "pronSouth": "sheen loy, toy chuh-ah hyehw.", "en": "Sorry, I do not understand yet."}, {"id": "s69", "lesson": "Class 1", "topic": "Basics", "vn": "Bạn nói chậm lại chút nha.", "pronNorth": "bahn noy chuhm lie choot nyah.", "pronSouth": "bahng noy chuhm lie chook nyah.", "en": "Please speak a little slower."}, {"id": "s70", "lesson": "Class 1", "topic": "Basics", "vn": "Cà phê đá rất ngon!", "pronNorth": "gah feh dah zuht ngawn!", "pronSouth": "gah feh dah ruhk ngawng!", "en": "Iced coffee is very delicious!"}];
 
     const RULE_FLASHCARDS = [
       { id: 'c1-rule-ie', lesson: 'Class 1', type: 'phrase', group: 'Rules · Spelling', vn: 'c/k · g/gh · ng/ngh', pronunciation: 'Spelling rule before i, e, ê', meaning: 'Use k, gh, and ngh before i, e, ê (and y for k)', example: 'cá / kem · gà / ghét · ngủ / nghề', notes: 'Also: ă and â cannot end a word; c and t are unaspirated.' },
@@ -2312,6 +2455,34 @@
     ];
 
     const DEFAULT_RULES = [
+      {
+        id: 'rule-c9-where',
+        lesson: 'Class 9',
+        badge: 'C9',
+        title: 'Asking "WHERE?" — đâu? vs. ở đâu?',
+        summary: 'Use "đâu?" after movement verbs (đi) and "ở đâu?" for locations and actions.',
+        points: [
+          'Bạn sống ở đâu? — Where do you live? (sống = live, ở = at/in)',
+          'Nhà (của) bạn ở đâu? — Where is your house? (nhà = house)',
+          'Bạn đang đi đâu? — Where are you going? (no "ở" with đi)',
+          'Chị ăn phở ở đâu? — Where do you eat phở? (action + ở đâu)'
+        ],
+        example: 'Bạn sống ở đâu? — Tôi sống ở Mỹ.'
+      },
+      {
+        id: 'rule-c9-chua-roi',
+        lesson: 'Class 9',
+        badge: 'C9',
+        title: 'Have You Yet? — (đã) có … chưa? → chưa / rồi',
+        summary: 'Ask life-status questions with "chưa?" and answer "not yet" or "already".',
+        points: [
+          'Question: Bạn (đã) có <noun> chưa? (e.g., bạn gái, bạn trai, vợ, chồng)',
+          'Not yet: Chưa — Tôi chưa có bạn trai.',
+          'Already: (Có) rồi — Con có chồng rồi.',
+          'Respectful phrasing for passing away: qua đời (softer than chết) — Vợ chú qua đời rồi.'
+        ],
+        example: 'Bạn đã có vợ chưa? — Chưa / Có rồi.'
+      },
       {
         id: 'rule-c8-intro',
         lesson: 'Class 8',
@@ -3205,8 +3376,8 @@
     function setDialogueMode(mode) {
       activeDlgMode = mode;
       stopPlayAll();
-      ['roleplay', 'script', 'order'].forEach(m => {
-        document.getElementById(`dlg-panel-${m}`).classList.toggle('hidden', m !== mode);
+      ['roleplay', 'script', 'order', 'sentences'].forEach(m => {
+        document.getElementById(`dlg-panel-${m}`)?.classList.toggle('hidden', m !== mode);
       });
       document.querySelectorAll('.dlg-mode-btn').forEach(btn => {
         const active = btn.dataset.dlgMode === mode;
@@ -3217,6 +3388,7 @@
       if (mode === 'roleplay') renderRoleplay();
       if (mode === 'script') renderScript();
       if (mode === 'order') initOrderQuiz();
+      if (mode === 'sentences') renderSentencePractice();
       lucide.createIcons();
     }
 
@@ -4518,13 +4690,59 @@
 
     // ==================== TODAY (3x/DAY ACTIVE RECALL) ====================
     const DAILY_SLOTS = [
-      { id: '1', label: 'Morning', icon: 'sunrise', startHour: 0, endHour: 12 },
-      { id: '2', label: 'Afternoon', icon: 'sun', startHour: 12, endHour: 17 },
-      { id: '3', label: 'Evening', icon: 'moon', startHour: 17, endHour: 24 }
+      { id: '1', label: 'Daily Drill', icon: 'flame', startHour: 0, endHour: 24 }
     ];
 
     // Curated sentence pool mapped to rule IDs for coupled Rule -> Translation recall
     const DAILY_SENTENCE_POOL = [
+      {
+        id: 'ds-c9-nationality',
+        ruleId: 'rule-c9-where',
+        lesson: 'Class 9',
+        cue: 'Use: người (person) · nước (country) · nào (which)',
+        en: 'What country are you from?',
+        vn: 'Bạn là người nước nào?',
+        accepted: ['Anh là người nước nào?', 'Chị là người nước nào?', 'Em là người nước nào?'],
+        hint2: 'người nước nào = which country’s person?',
+        pronNorth: 'bahn lah nguh-uy nuh-uhk now?',
+        pronSouth: 'bahng lah nguh-uy nuh-uhk now?'
+      },
+      {
+        id: 'ds-c9-live-where',
+        ruleId: 'rule-c9-where',
+        lesson: 'Class 9',
+        cue: 'Use: sống = live · ở đâu = where at',
+        en: 'Where do you live?',
+        vn: 'Bạn sống ở đâu?',
+        accepted: ['Anh sống ở đâu?', 'Chị sống ở đâu?', 'Em sống ở đâu?'],
+        hint2: 'Literally "you live at where?" → sống ở đâu?',
+        pronNorth: 'bahn sohng uh doh?',
+        pronSouth: 'bahng shohng uh doh?'
+      },
+      {
+        id: 'ds-c9-married-yet',
+        ruleId: 'rule-c9-chua-roi',
+        lesson: 'Class 9',
+        cue: 'Use: đã có ... chưa? · chồng = husband',
+        en: 'Do you have a husband yet?',
+        vn: 'Bạn đã có chồng chưa?',
+        accepted: ['Bạn có chồng chưa?', 'Chị đã có chồng chưa?', 'Chị có chồng chưa?'],
+        hint2: '(đã) có chồng chưa?',
+        pronNorth: 'bahn dah gaw chohm chuh-ah?',
+        pronSouth: 'bahng dah gaw chohm chuh-ah?'
+      },
+      {
+        id: 'ds-c9-going-where',
+        ruleId: 'rule-c9-where',
+        lesson: 'Class 9',
+        cue: 'Use: đang = currently · đi đâu = going where (no ở!)',
+        en: 'Where are you going?',
+        vn: 'Bạn đang đi đâu?',
+        accepted: ['Anh đang đi đâu?', 'Chị đang đi đâu?', 'Em đang đi đâu?'],
+        hint2: 'No "ở" after movement verb đi → đang đi đâu?',
+        pronNorth: 'bahn dahng dee doh?',
+        pronSouth: 'bahng dahng dee doh?'
+      },
       {
         id: 'ds-c8-birthyear',
         ruleId: 'rule-c8-intro',
@@ -4820,7 +5038,9 @@
               ruleStats: parsed.ruleStats || {},
               days: parsed.days || {},
               showAccentBar: parsed.showAccentBar !== undefined ? parsed.showAccentBar : true,
-              focus: parsed.focus || { lessons: [], mix8020: true, setDate: '', nudgeDismissedDate: '' }
+              focus: parsed.focus || { lessons: [], mix8020: true, setDate: '', nudgeDismissedDate: '' },
+              recentWordIds: Array.isArray(parsed.recentWordIds) ? parsed.recentWordIds : [],
+              recentSentenceIds: Array.isArray(parsed.recentSentenceIds) ? parsed.recentSentenceIds : []
             };
           }
         }
@@ -5104,9 +5324,7 @@
       const dayStr = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
       const stamp = `${dayStr}T${pad(now.getHours())}${pad(now.getMinutes())}00Z`;
       const events = [
-        { id: 'morning', hour: '083000', title: 'ViệtCards — Morning Drill (1 rule · 3 sentences · 16 words)' },
-        { id: 'afternoon', hour: '130000', title: 'ViệtCards — Afternoon Drill (1 rule · 3 sentences · 16 words)' },
-        { id: 'evening', hour: '200000', title: 'ViệtCards — Evening Drill (1 rule · 3 sentences · 16 words)' }
+        { id: 'daily', hour: '123000', title: 'ViệtCards — Daily Drill (1 rule · 3 sentences · 16 words)' }
       ].map(ev => [
         'BEGIN:VEVENT',
         `UID:vietcards-${ev.id}@local`,
@@ -5135,7 +5353,7 @@
       ].join('\r\n');
 
       downloadFile(ics, 'vietcards-daily-reminders.ics', 'text/calendar;charset=utf-8');
-      showToast('Downloaded 3× daily reminder calendar (.ics)');
+      showToast('Downloaded daily reminder calendar (.ics)');
     }
 
     function renderTodayView() {
@@ -5148,8 +5366,8 @@
       document.getElementById('today-best-streak').textContent = `Best: ${dailyState.streak.best || 0}d`;
       document.getElementById('today-accent-label').textContent = `Tone Bar: ${dailyState.showAccentBar ? 'On' : 'Off'}`;
 
-      const doneCount = Object.values(dailyState.days[dateKey]?.slots || {}).filter(s => s?.status === 'done').length;
-      document.getElementById('today-done-val').textContent = `${doneCount}/3`;
+      const doneCount = Math.min(1, Object.values(dailyState.days[dateKey]?.slots || {}).filter(s => s?.status === 'done').length);
+      document.getElementById('today-done-val').textContent = `${doneCount}/1`;
       updateTodayNavBadge();
 
       // Render 3 slot pills
@@ -5564,6 +5782,21 @@
       saveDailyState();
       renderTodayView();
     });
+    document.getElementById('btn-today-shuffle-words')?.addEventListener('click', () => {
+      const dateKey = getLocalDateKey();
+      const slot = getOrCreateSlot(dateKey, activeDailySlotId);
+      if (slot && Array.isArray(slot.cardIds) && slot.cardIds.length > 1) {
+        slot.cardIds = shuffleArr(slot.cardIds);
+        slot.sentences = shuffleArr(slot.sentences || []);
+        slot.cursor.wordIdx = 0;
+        slot.cursor.sentenceIdx = 0;
+        todayFeedback = null;
+        todayHintLevel = 0;
+        saveDailyState();
+        renderTodayView();
+        showToast('Shuffled drill words & sentences!');
+      }
+    });
     document.getElementById('btn-today-reroll').addEventListener('click', () => {
       generateDailySlot(getLocalDateKey(), activeDailySlotId);
       todayFeedback = null;
@@ -5728,9 +5961,10 @@
         const dayObj = dailyState.days[key];
         const done = dayObj?.slots ? Object.values(dayObj.slots).filter(s => s?.status === 'done').length : 0;
         total7 += done;
-        const bg = done === 0 ? 'bg-stone-100 text-muted' : done === 1 ? 'bg-emerald-100 text-emerald-900' : done === 2 ? 'bg-emerald-300 text-emerald-950' : 'bg-lacquer text-white';
+        const isDayDone = done >= 1;
+        const bg = isDayDone ? 'bg-lacquer text-white' : 'bg-stone-100 text-muted';
         const lbl = d.toLocaleDateString(undefined, { weekday: 'narrow' });
-        daysHtml.push(`<div class="rounded-lg py-1.5 text-center ${bg}" title="${key}: ${done}/3 sessions"><div class="text-[10px] font-bold">${lbl}</div><div class="text-[10px] opacity-85">${done}/3</div></div>`);
+        daysHtml.push(`<div class="rounded-lg py-1.5 text-center ${bg}" title="${key}: ${isDayDone ? 'Done' : 'Missed'}"><div class="text-[10px] font-bold">${lbl}</div><div class="text-[10px] opacity-90">${isDayDone ? '✓' : '·'}</div></div>`);
       }
       heatmapEl.innerHTML = daysHtml.join('');
       if (sumEl) sumEl.textContent = `${total7} sessions / 7d`;
@@ -6896,10 +7130,13 @@
       const pickedRule = rulePool[0] || null;
 
       // 2. Pick 10 Words (8 focus + 2 interleaved review if 80/20, else 10 focus, else standard All Lessons mix)
+      const recentSet = new Set(Array.isArray(dailyState.recentWordIds) ? dailyState.recentWordIds : []);
       const scoreWeak = (c) => {
         const st = dailyState.cardStats[c.id] || {};
         const masteryPenalty = c.mastery === 'learning' ? 4 : (c.mastery === 'new' ? 2 : 0);
-        return (st.misses || 0) * 3 + masteryPenalty + (c.starred ? 2 : 0) - (st.ease || 0);
+        const recentPenalty = recentSet.has(c.id) ? -6 : 0;
+        const jitter = Math.random() * 2.5;
+        return (st.misses || 0) * 3 + masteryPenalty + (c.starred ? 2 : 0) - (st.ease || 0) + recentPenalty + jitter;
       };
 
       const pickedIds = [];
@@ -6994,11 +7231,21 @@
         }
       }
 
+      // Shuffle the final order of words and sentences so each drill presents a fresh sequence
+      const shuffledCardIds = shuffleArr(pickedIds);
+      const shuffledSents = shuffleArr(pickedSents);
+
+      // Track recent IDs to prevent repeating the same words on back-to-back drills
+      const prevRecentWords = Array.isArray(dailyState.recentWordIds) ? dailyState.recentWordIds : [];
+      dailyState.recentWordIds = [...new Set([...shuffledCardIds, ...prevRecentWords])].slice(0, 32);
+      const prevRecentSents = Array.isArray(dailyState.recentSentenceIds) ? dailyState.recentSentenceIds : [];
+      dailyState.recentSentenceIds = [...new Set([...shuffledSents.map(x => x.id), ...prevRecentSents])].slice(0, 12);
+
       const slotObj = {
         status: 'pending',
-        cardIds: pickedIds,
+        cardIds: shuffledCardIds,
         reviewTagIds,
-        sentences: pickedSents,
+        sentences: shuffledSents,
         ruleId: pickedRule ? pickedRule.id : '',
         cursor: { stage: 'rule', wordIdx: 0, sentenceIdx: 0 },
         results: { words: {}, sentences: {}, ruleDone: false },
@@ -7313,6 +7560,109 @@
       studyRoundStats = { mastered: 0, learning: 0, again: 0, weakIds: new Set() };
       buildStudyQueue();
       showToast(prefs.hideRepeats ? 'Hiding repeat words in Study' : 'Showing all words including repeats');
+    });
+
+
+    // ==================== 70-SENTENCE PRACTICE DECK & DIALOGUE SHUFFLE ====================
+    let sentQueue = SENTENCE_PRACTICE_DECK.map((_, i) => i);
+    let sentIdx = 0;
+    let sentRevealed = true;
+    let sentAudioFirst = false;
+
+    function rebuildSentenceQueue(doShuffle = false) {
+      const lesson = document.getElementById('sent-lesson-filter')?.value || 'all';
+      sentQueue = SENTENCE_PRACTICE_DECK
+        .map((s, i) => ({ s, i }))
+        .filter(x => lesson === 'all' || x.s.lesson === lesson)
+        .map(x => x.i);
+      if (doShuffle) sentQueue = shuffleArr(sentQueue);
+      sentIdx = 0;
+      sentRevealed = !sentAudioFirst;
+      renderSentencePractice();
+    }
+
+    function renderSentencePractice() {
+      const stage = document.getElementById('sent-card-stage');
+      if (!stage) return;
+      if (!sentQueue.length) {
+        document.getElementById('sent-counter').textContent = '0 / 0';
+        document.getElementById('sent-vn').textContent = 'No sentences match this filter.';
+        document.getElementById('sent-pron').textContent = '';
+        document.getElementById('sent-en').textContent = '';
+        return;
+      }
+      const item = SENTENCE_PRACTICE_DECK[sentQueue[sentIdx]];
+      document.getElementById('sent-counter').textContent = `${sentIdx + 1} / ${sentQueue.length}`;
+      document.getElementById('sent-pill-lesson').textContent = item.lesson;
+      document.getElementById('sent-pill-topic').textContent = item.topic;
+      const isSouth = prefs.dialect === 'south';
+      const pron = isSouth ? (item.pronSouth || item.pronNorth) : item.pronNorth;
+      document.getElementById('sent-vn').textContent = item.vn;
+      document.getElementById('sent-pron').textContent = pron ? `${pron} (${isSouth ? 'South' : 'North'})` : '';
+      document.getElementById('sent-en').textContent = item.en;
+      const wrap = document.getElementById('sent-text-wrap');
+      const revBtn = document.getElementById('btn-sent-reveal');
+      if (sentAudioFirst && !sentRevealed) {
+        wrap.classList.add('hidden');
+        revBtn.classList.remove('hidden');
+      } else {
+        wrap.classList.remove('hidden');
+        revBtn.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('sent-lesson-filter')?.addEventListener('change', () => rebuildSentenceQueue(false));
+    document.getElementById('chk-sent-audio-first')?.addEventListener('change', (e) => {
+      sentAudioFirst = e.target.checked;
+      sentRevealed = !sentAudioFirst;
+      renderSentencePractice();
+    });
+    document.getElementById('btn-sent-reveal')?.addEventListener('click', () => {
+      sentRevealed = true;
+      renderSentencePractice();
+    });
+    document.getElementById('btn-sent-play')?.addEventListener('click', () => {
+      const item = SENTENCE_PRACTICE_DECK[sentQueue[sentIdx]];
+      if (item) speakVietnamese(item.vn);
+    });
+    document.getElementById('btn-sent-play-slow')?.addEventListener('click', () => {
+      const item = SENTENCE_PRACTICE_DECK[sentQueue[sentIdx]];
+      if (item) speakVietnamese(item.vn, null, true);
+    });
+    document.getElementById('btn-sent-prev')?.addEventListener('click', () => {
+      if (!sentQueue.length) return;
+      sentIdx = (sentIdx - 1 + sentQueue.length) % sentQueue.length;
+      sentRevealed = !sentAudioFirst;
+      renderSentencePractice();
+    });
+    document.getElementById('btn-sent-next')?.addEventListener('click', () => {
+      if (!sentQueue.length) return;
+      sentIdx = (sentIdx + 1) % sentQueue.length;
+      sentRevealed = !sentAudioFirst;
+      renderSentencePractice();
+    });
+    document.getElementById('btn-sent-shuffle')?.addEventListener('click', () => {
+      rebuildSentenceQueue(true);
+      showToast('Shuffled sentence practice deck!');
+    });
+
+    document.getElementById('btn-dlg-shuffle')?.addEventListener('click', () => {
+      if (activeDlgMode === 'sentences') {
+        rebuildSentenceQueue(true);
+        showToast('Shuffled sentence practice deck!');
+        return;
+      }
+      if (dialogues.length > 1) {
+        const prevId = activeDialogueId;
+        dialogues = shuffleArr(dialogues);
+        if (dialogues[0].id === prevId && dialogues.length > 1) {
+          [dialogues[0], dialogues[1]] = [dialogues[1], dialogues[0]];
+        }
+        activeDialogueId = dialogues[0].id;
+        resetRoleplay();
+        renderDialogueView();
+        showToast(`Shuffled ${dialogues.length} dialogues!`);
+      }
     });
 
     // Initialize
