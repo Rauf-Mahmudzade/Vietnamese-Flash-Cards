@@ -341,6 +341,10 @@
             <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted shrink-0"></i>
           </button>
           <div class="flex items-center gap-1.5">
+            <div class="inline-flex rounded-xl border border-stone-200 bg-paper p-0.5 text-[11px] font-semibold" title="Flashcard direction">
+              <button type="button" data-dir="vn-en" class="study-dir-btn px-2 py-1 rounded-lg transition-colors whitespace-nowrap">VN→EN</button>
+              <button type="button" data-dir="en-vn" class="study-dir-btn px-2 py-1 rounded-lg transition-colors whitespace-nowrap">EN→VN</button>
+            </div>
             <div class="inline-flex rounded-xl border border-stone-200 bg-paper p-0.5 text-[11px] font-semibold">
               <button type="button" data-study-mode="flip" class="study-mode-btn px-2 py-1 rounded-lg transition-colors">Flip</button>
               <button type="button" data-study-mode="type" class="study-mode-btn px-2 py-1 rounded-lg transition-colors">Type</button>
@@ -515,6 +519,7 @@
                 </div>
 
                 <div class="flex-1 flex flex-col items-center justify-center text-center py-6 space-y-3">
+                  <p id="front-lang-hint" class="hidden text-[11px] font-semibold uppercase tracking-widest text-saffron bg-saffron-soft border border-saffron-border/60 px-2.5 py-0.5 rounded-full">English → Vietnamese</p>
                   <p id="front-main" class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-tight break-words max-w-full"></p>
                   <p id="front-pron" class="hidden text-base sm:text-lg font-medium text-lacquer/90"></p>
                 </div>
@@ -1331,7 +1336,7 @@
     const PREFS_KEY = 'vietcards_prefs_v1';
     const DAILY_KEY = 'vietcards_daily_v1';
     const SEED_VERSION_KEY = 'vietcards_seed_version';
-    const CURRENT_SEED_VERSION = 13;
+    const CURRENT_SEED_VERSION = 14;
 
     // Class 1 (51 items) + Class 2 (29 items) = 80 built-in cards
     const DEFAULT_CARDS = [
@@ -2470,6 +2475,48 @@
         example: 'Bạn sống ở đâu? — Tôi sống ở Mỹ.'
       },
       {
+        id: 'rule-c9-chua',
+        lesson: 'Class 9',
+        badge: 'C9',
+        title: '"chưa" — Yet? / Not Yet',
+        summary: 'Put "chưa?" at the end to ask "have you ... yet?", or put "chưa" before a verb/noun to say "not yet".',
+        points: [
+          'End of question ("...yet?"): Bạn (đã) có bạn gái chưa? — Do you have a girlfriend yet?',
+          'With actions: Bạn ăn phở chưa? — Have you eaten phở yet?',
+          'Short answer ("not yet"): Chưa. (Polite South: Dạ chưa.)',
+          'Full negative ("not yet"): Tôi chưa có bạn trai. / Tôi chưa ăn phở.'
+        ],
+        example: 'Bạn ăn cơm chưa? — Chưa / Tôi chưa ăn.'
+      },
+      {
+        id: 'rule-c9-roi',
+        lesson: 'Class 9',
+        badge: 'C9',
+        title: '"rồi" — Already (Completed State)',
+        summary: 'Put "rồi" at the end of a sentence to show something has already happened or is now true (South: "roy").',
+        points: [
+          'Relationship status: Con có chồng rồi. — I already have a husband.',
+          'Answering a "chưa?" question: Có rồi. / Ăn rồi. (Already have / already ate.)',
+          'With past event: Vợ chú qua đời rồi. — Uncle\'s wife has already passed away.',
+          'Pronunciation note: North = "zoy" (falling), South = "roy" (falling).'
+        ],
+        example: 'Bạn có vợ chưa? — Tôi có vợ rồi.'
+      },
+      {
+        id: 'rule-c9-nao',
+        lesson: 'Class 9',
+        badge: 'C9',
+        title: '"nào" — Which? (Asking Which One)',
+        summary: 'Place "nào" right after the noun it asks about — it always means "which [noun]?" (never before the noun).',
+        points: [
+          'Pattern: [Noun] + nào? (Word order is flipped from English!)',
+          'Country / nationality: Bạn là người nước nào? — Which country are you from? (nước = country)',
+          'Example reply: Anh là người Mỹ. / Chị là người Úc.',
+          'Reusable pattern: quán nào? (which café/shop?) · nhà hàng nào? (which restaurant?) · lớp nào? (which class?)'
+        ],
+        example: 'Bạn là người nước nào? — Tôi là người Việt Nam.'
+      },
+      {
         id: 'rule-c9-chua-roi',
         lesson: 'Class 9',
         badge: 'C9',
@@ -3205,6 +3252,20 @@
       document.getElementById('study-progress-bar').style.width = `${pct}%`;
 
       document.getElementById('direction-label').textContent = prefs.direction === 'vn-en' ? 'VN → EN' : 'EN → VN';
+      document.querySelectorAll('.study-dir-btn').forEach(btn => {
+        const active = btn.dataset.dir === (prefs.direction || 'vn-en');
+        btn.classList.toggle('bg-lacquer', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-muted', !active);
+      });
+      const frontLangHint = document.getElementById('front-lang-hint');
+      if (frontLangHint) frontLangHint.classList.toggle('hidden', prefs.direction !== 'en-vn');
+      const frontAudioBtn = document.getElementById('btn-speak-front');
+      if (frontAudioBtn) {
+        const isEnVn = prefs.direction === 'en-vn';
+        frontAudioBtn.title = isEnVn ? 'Audio hint (plays Vietnamese)' : 'Listen to Vietnamese (Shortcut: S)';
+        frontAudioBtn.classList.toggle('opacity-45', isEnVn);
+      }
       document.getElementById('toggle-pron-front').checked = !!prefs.showPronFront;
       updateDialectButtons();
 
@@ -4055,6 +4116,18 @@
     document.getElementById('study-lesson').addEventListener('change', () => { currentIndex = 0; buildStudyQueue(); });
     document.getElementById('study-type').addEventListener('change', () => { currentIndex = 0; buildStudyQueue(); });
     document.getElementById('study-status').addEventListener('change', () => { currentIndex = 0; buildStudyQueue(); });
+
+    document.querySelectorAll('.study-dir-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextDir = btn.dataset.dir === 'en-vn' ? 'en-vn' : 'vn-en';
+        if (prefs.direction === nextDir) return;
+        prefs.direction = nextDir;
+        savePrefs();
+        isFlipped = false;
+        renderStudyCard();
+        showToast(nextDir === 'en-vn' ? 'Direction: EN → VN' : 'Direction: VN → EN');
+      });
+    });
 
     document.getElementById('btn-direction').addEventListener('click', () => {
       prefs.direction = prefs.direction === 'vn-en' ? 'en-vn' : 'vn-en';
